@@ -1,0 +1,21 @@
+\section{Market structure and data}
+German continuous intraday products trade on an order book, while the day-ahead and
+intraday auctions clear at distinct prices. We define a German ID1-style volume-weighted
+price for trades in $[D-60\mathrm{m},D-30\mathrm{m})$ for the delivery starting at $D$:
+\[
+y_D=\frac{\sum_j p_jv_j}{\sum_jv_j}.
+\]
+No-trade windows have a missing price. The target window follows the documented German ID1
+convention for the relevant methodology version \citep{epexindices}. Figure~\ref{fig:time}
+separates issuance, window close, release and delivery. A feed's observation delay can
+extend beyond the window close. Dated trading cutoffs and delivery-area restrictions are
+recorded independently from the price index convention \citep{epexsftp}.
+
+Input candidates include ENTSO-E and TSO forecasts for load and renewables, archived
+operational weather runs, and timestamped market observations. Forecast vintages, publication
+lags and actual availability must be retained. UTC keys distinguish repeated autumn delivery
+slots. The reviewed legacy archive contained hourly day-ahead prices. No licensed and
+verified continuous-intraday target or execution archive was present, so historical
+research coverage, fit dates and empirical metrics remain undetermined here.
+
+\schematic{forecast_timeline}{Timing of issuance, target formation, outcome release and delivery. Release can occur after delivery if dissemination is sufficiently delayed.}{fig:time}

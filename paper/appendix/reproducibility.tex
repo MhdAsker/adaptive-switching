@@ -1,0 +1,23 @@
+\section{Reproducibility}
+The repository retains per-source availability stamps, normalized product identifiers,
+the immutable Phase 3 forecast and delayed outcome logs, prior calibration and optimization
+configuration. The default horizon search considers one, three, six, twelve and twenty-four
+hours subject to forecast coverage. Model recipes, package versions, file digests and evaluation
+boundaries are stored with outputs. Equivalent full cycles are grid-side throughput divided
+by twice installed energy capacity. The provenance and versioned model cutoff are required
+for interpreting every output. Extended empirical tables will be generated directly from
+audited artifacts when the inputs are available.
+
+\subsection{Development defaults}
+The tree search uses up to 400 boosting rounds, four seeded tree configurations per
+objective or weight level, and 25 rounds of patience. Expert weights span
+$\alpha_k\in\{0,0.5,1.5,3\}$. The standard online policy starts with a 24-hour loss
+window, a prior strength of 16 observations, gate and mixture temperatures of 0.5,
+switching cost and hysteresis of 0.05 in score units, and a 15-minute holding period.
+These are development settings, subject to a predeclared validation screen.
+
+The wind and solar families use penetration, latest known revisions and delivery ramps.
+Scarcity adds demand and residual-load ramps with a capacity margin only when availability
+is documented. Momentum uses recent observable trades, rolling changes and volume.
+The multivariate expert adds weather and cross-fundamental interactions to the shared
+calendar and market controls. Missingness remains explicit in provenance and coverage tables.

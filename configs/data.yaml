@@ -1,0 +1,30 @@
+timezone_internal: UTC
+market_timezone: Europe/Berlin
+target:
+  name: id1_vwap_eur_mwh
+  product_duration_minutes: 15
+  aggregation_start_minutes_before_delivery: 60
+  aggregation_end_minutes_before_delivery: 30
+  primary_horizon_minutes: 60
+sources:
+  licensed_intraday:
+    kind: local_licensed
+    path_env: EPEX_DATA_PATH
+    required_columns:
+      - delivery_start
+      - execution_time
+      - price_eur_mwh
+      - volume_mwh
+  entsoe:
+    token_env: ENTSOE_API_TOKEN
+    cache_dir: data/raw/entsoe
+  open_meteo:
+    cache_dir: data/raw/open_meteo
+availability_delays:
+  default_minutes: 0
+  realized_generation_minutes: 60
+phase_2:
+  development_format: parquet
+  feature_availability_suffix: _available_at
+  bidding_zone: DE_LU
+

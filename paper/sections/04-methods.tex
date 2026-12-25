@@ -1,0 +1,27 @@
+\section{Forecasting methodology}
+For expert $k$, the XGBoost ensemble $f_k(x_t^{(k)})$ minimizes a sum of regularized point
+losses weighted by $(1+\alpha_k r_{t,k})$ normalized to mean one. The candidate objectives
+are L1, squared and pseudo-Huber loss. Inner chronological MAE selects the common objective
+and comparable configurations. Expert inputs are wind, solar, scarcity, market momentum
+and multivariate interaction features (Figure~\ref{fig:experts}). All five use observable
+market and calendar controls. Residual load subtracts wind and solar forecasts from load.
+The scarcity margin additionally requires available dispatchable capacity and defensible
+import capability.
+
+At processing time $u$, only labels $y_s$ with release time $\tau_s\le u$ enter the error
+tracker. Let $L_{u,k}$ denote rolling or exponentially weighted absolute error,
+$L_k^{\rm prior}$ denote an earlier out-of-sample loss prior, and $s_u$ denote the robust
+eligible error scale. Define
+\[
+\rho_{u,k}=\frac{n_{u,k}}{n_{u,k}+\kappa},\qquad
+S_{u,k}=-a\frac{\rho_{u,k}L_{u,k}+(1-\rho_{u,k})L_k^{\rm prior}}{s_u}
+        +b\log \pi_{u,k},
+\]
+where $\pi_{u,k}$ is the softmax of the availability-safe relevance vector divided by its
+temperature. Relevance can overlap across fundamentals and is uncalibrated. Hard selection
+uses the penalized scores and hysteresis against the incumbent. Soft selection uses
+availability-masked softmax with smoothing, and a delayed exponential-weights comparator
+uses bounded losses and fixed share. CUSUM indicators on disclosed errors control adaptive
+memory and switching responsiveness. Covariate indicators provide separate diagnostics.
+
+\schematic{expert_specialization}{Five expert feature families. Each has the same point target and common controls.}{fig:experts}

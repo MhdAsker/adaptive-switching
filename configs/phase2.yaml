@@ -1,0 +1,17 @@
+model_version: phase2-v1
+initial_train_days: 365
+inner_validation_days: 30
+validation_days: 30
+purge_minutes: 60
+rolling_train_days: null
+training:
+  seed: 20261225
+  tuning_trials: 4
+  max_estimators: 400
+  early_stopping_rounds: 25
+  bootstrap_draws: 300
+  relevance_cutoff: 0.5
+  min_train_labels: 96
+  ablations: true
+  explain_rows: 256
+  permutation_block_rows: 96

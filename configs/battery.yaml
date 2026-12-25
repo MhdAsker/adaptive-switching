@@ -1,0 +1,35 @@
+battery:
+  capacity_mwh: 2.0
+  charge_mw: 1.0
+  discharge_mw: 1.0
+  eta_charge: 0.9486832980505138
+  eta_discharge: 0.9486832980505138
+  round_trip_efficiency: 0.90
+  min_soc: 0.10
+  max_soc: 0.90
+  initial_soc: 0.50
+  terminal: value
+  terminal_soc: 0.50
+  inventory_eur_mwh: 50.0
+  auxiliary_mw: 0.0
+  self_discharge_per_hour: 0.0
+  degradation_eur_mwh: 5.0
+  max_daily_cycles: null
+execution:
+  mode: quotes
+  buy_fee: 0.5
+  sell_fee: 0.5
+  slippage: 0.5
+  latency_seconds: 10
+  max_quote_age_seconds: 60
+  participation: 0.25
+  proxy_spread: 2.0
+  proxy_fill_fraction: 1.0
+policy:
+  horizon_hours: 1
+  decision_minutes: 15
+  use_day_ahead_reference: false
+  risk_margin: 0.0
+  use_intervals: false
+  time_limit_seconds: 5.0
+  mip_gap: 0.0001

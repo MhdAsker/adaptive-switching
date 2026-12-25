@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{xcolor}
+\definecolor{researchteal}{HTML}{156E68}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=researchteal,citecolor=researchteal,urlcolor=researchteal]{hyperref}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\graphicspath{{figures/}}
+\newcommand{\schematic}[3]{\begin{figure}[htbp]\centering
+  \IfFileExists{figures/#1.pdf}{\includegraphics[width=\linewidth]{#1.pdf}}
+  {\fbox{\parbox{0.87\linewidth}{#2}}}\caption{#2}\label{#3}\end{figure}}
+\title{Adaptive Regime-Aware Mixture of Experts for German Intraday Electricity Price Forecasting}
+\author{Research manuscript}
+\date{Methods draft}
+\begin{document}
+\maketitle
+\input{sections/01-introduction}
+\input{sections/02-literature}
+\input{sections/03-data}
+\input{sections/04-methods}
+\input{sections/05-experiment}
+\input{sections/06-results}
+\input{sections/07-battery}
+\input{sections/08-discussion}
+\input{sections/09-conclusion}
+\appendix
+\input{appendix/reproducibility}
+\bibliographystyle{plainnat}
+\begingroup\raggedright
+\bibliography{references}
+\endgroup
+\end{document}

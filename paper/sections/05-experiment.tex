@@ -1,0 +1,15 @@
+\section{Experimental design}
+Nested chronological folds fit features, scores and models on eligible data and use only
+released training labels. Validation compares persistence, day-ahead, regularized linear,
+full-feature XGBoost, static specialist, equal and optimized mixtures, and adaptive variants.
+The complete identities, settings and cutoffs are frozen before final evaluation. Scheduled
+refits, if declared, use only matured labels and fixed tuning choices.
+
+Primary hypotheses concern paired absolute-error differences of combined hard and soft
+gating versus full-feature XGBoost and the validation-selected static expert. The protocol
+uses paired comparisons, Bartlett HAC estimates of daily loss scores
+\citep{dieboldmariano1995}, moving day-block bootstrap intervals and Holm adjustments.
+Secondary metrics include directional accuracy, lower and upper tail errors and negative
+price classification. Ablations drop economic specialization, training weights, recent
+loss, relevance, priors, drift response, selection penalties and smoothing. Coverage policy,
+sample dates and executable-price evidence are reported with each realized experiment.

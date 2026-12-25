@@ -1,0 +1,2 @@
+"""Publication-oriented visualization helpers."""
+

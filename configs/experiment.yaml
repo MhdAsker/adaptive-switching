@@ -1,0 +1,19 @@
+seed: 20261225
+forecast_horizon_minutes: 60
+product_duration_minutes: 15
+split:
+  mode: expanding
+  validation_duration_days: 90
+  test_duration_days: 180
+  step_duration_days: 7
+  purge_minutes: 60
+evaluation:
+  metrics: [mae, rmse]
+  final_test_locked: true
+models:
+  phase_2_config: configs/phase2.yaml
+online:
+  phase_3_config: configs/phase3.yaml
+trading:
+  phase_4_config: configs/battery.yaml
+

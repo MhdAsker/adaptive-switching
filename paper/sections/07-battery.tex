@@ -1,0 +1,36 @@
+\section{Battery optimization and economic evaluation}
+Table~\ref{tab:battery} gives the illustrative reference scenario. Use grid-side charging
+and discharging powers $c_t,d_t$, product duration $\Delta_t$, and internal energy $E_t$:
+\[
+E_{t+1}=r(\Delta_t)E_t+\eta_c c_t\Delta_t
+ -d_t\Delta_t/\eta_d - P_{\rm aux}\Delta_t .
+\]
+Power and energy are bounded. A binary mode prevents simultaneous charging and discharging,
+including under negative prices. The independently contracted net position before the
+decision is $q_t$. The optimizer chooses financial sell and buy adjustments $s_t,b_t$ so
+that $d_t-c_t=q_t+s_t-b_t$. The objective values those adjustments at forecast bid/ask
+reservations net of fees, penalizes grid-side physical throughput, and incorporates terminal
+inventory. Previously paid cash is excluded from optimization and retained in realized
+accounting. Figure~\ref{fig:battery} shows the execution loop.
+
+\begin{table}[htbp]\centering
+\caption{Illustrative battery scenario, independent of an actual installation.}
+\label{tab:battery}
+\begin{tabular}{lr}\toprule
+Energy capacity & 2 MWh \\
+Charge/discharge power & 1 MW each \\
+Round-trip efficiency & 90\% \\
+SOC bounds and initial SOC & 10--90\%, 50\% \\
+Delivery length & 15 minutes \\
+\bottomrule\end{tabular}
+\end{table}
+
+Quoted execution uses the latest eligible snapshot at order arrival, caps traded depth,
+and applies fees and slippage. Index settlement is a separately labeled proxy with assumed
+fills. The artifact contract separates orders, execution events and physical delivery.
+Cash P\&L uses simulated fills and physical throughput. Inventory-adjusted P\&L adds a
+predeclared stored-energy mark on the terminal change. Scenarios vary stored-energy value,
+efficiency, capacity, fees and liquidity. No historical operating or risk figures are
+available for this manuscript draft.
+
+\schematic{battery_architecture}{Battery optimization and physical dispatch are linked by the executed commitment ledger.}{fig:battery}

@@ -1,0 +1,26 @@
+online:
+  window_hours: 24
+  ewma_alpha: 0.15
+  loss: rolling
+  prior: conditional
+  prior_strength: 16
+  performance: 1
+  fundamental: 1
+  gate_temperature: 0.5
+  penalty: 0.05
+  hysteresis: 0.05
+  holding_minutes: 15
+  weight_temperature: 0.5
+  smoothing: 0.5
+  floor: 0.02
+  learning_rate: 0.15
+  fixed_share: 0.03
+  drift_threshold: 8
+  drift_warmup: 24
+  drift_hours: 3
+hac_lag_days: 7
+block_days: [1, 3, 7]
+bootstrap_draws: 500
+relevance_threshold: 0.5
+minimum_validation_labels: 96
+sensitivity: true
