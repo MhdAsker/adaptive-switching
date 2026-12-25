@@ -35,7 +35,7 @@ alerts, then continues.
   code used for research. Simulated fills use an illustrative index proxy.
 - **Historical replay** auto-registers the completed local ID-AEP run at
   `artifacts/phase6/idaep/final` as the default. It displays the ID-AEP index target,
-  archived IFS features and the modeled D+1 release boundary. Battery execution and
+  archived IFS features and the modeled D+2 release boundary. Battery execution and
   settlement are unavailable for this source.
 - A selected Phase 3 development or final artifact directory can override that run.
   Supply a Phase 4 output with a matching forecast digest to expose its recorded dispatch
@@ -61,6 +61,24 @@ includes the recorded perfect-foresight bound as a hindsight benchmark when supp
 Uncertainty bounds appear only when the selected artifact explicitly marks them as
 validated. Research displays saved tables, offers CSV evidence exports and SVG figures
 for supported tables, and labels retrospective results with their data mode.
+
+## Research Lab
+
+Select **Research Lab** in the header to open six Phase 7 views. Forecast Performance
+offers metric-specific rankings. Failure Analysis shows calibration, shift and error
+diagnostics. Expert Arena separates forecasts and weights at issuance from outcomes
+released later. Historical Replay adds Phase 7 traces and jumps to actual switches,
+spikes, negative prices, large errors and drift. Before / After compares the frozen
+Phase 6 experiment and day-ahead on matched products. Economic Research records the
+evidence required for executable BESS returns and throughput.
+
+The public aggregate tables load directly from `reports/phase7`. Timestamped expert rows,
+largest-error details and 2026 historical day replay require the archived Phase 6 and
+Phase 7 artifacts. A fresh clone can browse the public empirical tables without downloads.
+
+[Performance screenshot](../docs/screenshots/phase7-performance.png) ·
+[Failure analysis screenshot](../docs/screenshots/phase7-failures.png) ·
+[Before / After screenshot](../docs/screenshots/phase7-before-after.png)
 
 ## Verify
 

@@ -12,7 +12,7 @@ export const tradingNames: Record<string, string> = {
   T10: "Soft adaptive", T11: "Drift-aware", T12: "Perfect foresight",
 };
 
-export type EventKind = "decision" | "outcome" | "switch" | "regime" | "drift" | "optimizer"
+export type EventKind = "decision" | "outcome" | "switch" | "regime" | "drift" | "bias" | "optimizer"
   | "order" | "fill" | "commitment" | "battery" | "pnl";
 export type Scalar = number | string | boolean | null;
 export type Data = Record<string, unknown>;

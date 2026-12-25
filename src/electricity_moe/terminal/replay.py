@@ -125,6 +125,17 @@ class Timeline:
             "switch": [e.at for e in self.events if e.kind == "switch"],
             "drift": [e.at for e in self.events if e.kind == "drift"],
             "trade": [e.at for e in self.events if e.kind == "fill" and e.data.get("mwh", 0) > 0],
+            "negative": [
+                e.at for e in self.events if e.kind == "outcome" and (e.data.get("price") or 0) < 0
+            ],
+            "spike": [
+                e.at for e in self.events if e.kind == "outcome" and e.data.get("price_spike")
+            ],
+            "major_error": [
+                e.at
+                for e in self.events
+                if e.kind == "outcome" and (e.data.get("policy_absolute_error") or 0) >= 100
+            ],
             **{
                 f"regime:{name}": [
                     e.at for e in self.events if e.kind == "regime" and e.data["regime"] == name
@@ -317,8 +328,9 @@ def _event(value, priority, kind, data):
     return Event(timestamp(value), priority, kind, json_value(data))
 
 
-def build_timeline(forecasts, trading, policy, metadata):
+def build_timeline(forecasts, trading, policy, metadata, *, phase7=None):
     events: list[Event] = []
+    phase7_issued, phase7_released, spike = phase7 or ({}, {}, None)
     inputs = {row["forecast_id"]: row for row in records(forecasts.get("inputs"))}
     forecast_rows = forecasts["forecasts"]
     issued = {
@@ -338,6 +350,9 @@ def build_timeline(forecasts, trading, policy, metadata):
             raise ValueError("duplicate outcome in artifact")
         release[row["forecast_id"]] = at
         maturity[timestamp(match["delivery_start"])] = at
+        issued_value = json_value(issued.get(row["forecast_id"], {}).get("predicted_price_eur_mwh"))
+        realized = row["actual_price"]
+        selection = phase7_released.get(row["forecast_id"])
         events.append(
             _event(
                 row["target_observed_at"],
@@ -346,7 +361,12 @@ def build_timeline(forecasts, trading, policy, metadata):
                 {
                     "forecast_id": row["forecast_id"],
                     "delivery": timestamp(match["delivery_start"]),
-                    "price": row["actual_price"],
+                    "price": realized,
+                    "price_spike": spike is not None and realized >= spike,
+                    "policy_absolute_error": None
+                    if issued_value is None
+                    else abs(realized - issued_value),
+                    "phase6_hard_evaluation": selection,
                     "availability_delay_minutes": (at - timestamp(match["delivery_start"])) / 60000,
                     "expert_errors": decoded(row.get("expert_errors")),
                 },
@@ -354,6 +374,7 @@ def build_timeline(forecasts, trading, policy, metadata):
         )
     prev_regime = None
     prev_driver = None
+    prev_correction = None
     was_drift = False
     audit = forecasts["decisions"]
     matching = audit.loc[audit["strategy_id"].eq(policy)].sort_values("forecast_issued_at")
@@ -404,6 +425,7 @@ def build_timeline(forecasts, trading, policy, metadata):
             "forecast_id": key,
             "delivery": timestamp(row["delivery_start"]),
             "prediction": prediction["predicted_price_eur_mwh"],
+            "phase7_forecast": phase7_issued.get(key, {}).get("M12"),
             "market": {k: source.get(k) for k in MARKET_FIELDS},
             "day_ahead": source.get("day_ahead_prediction"),
             "static": source.get("full_xgboost_prediction"),
@@ -439,6 +461,23 @@ def build_timeline(forecasts, trading, policy, metadata):
             else None,
         }
         events.append(_event(at, 3, "decision", detail))
+        correction = json_value(phase7_issued.get(key, {}).get("direct_correction"))
+        if correction is not None and (
+            prev_correction is None or abs(correction - prev_correction) >= 1e-4
+        ):
+            events.append(
+                _event(
+                    at,
+                    4,
+                    "bias",
+                    {
+                        "method": "Phase 7 direct-price median correction",
+                        "correction_eur_mwh": correction,
+                        "forecast_id": key,
+                    },
+                )
+            )
+            prev_correction = correction
         hard = policy not in SOFT
         outgoing, incoming = (previous, candidate) if hard else (prev_driver, leader)
         if outgoing and incoming and outgoing != incoming:

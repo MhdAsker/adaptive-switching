@@ -1,0 +1,62 @@
+\section{Phase 7 exploratory study}
+\label{sec:phase7}
+The original Phase~6 experiment remains the reference. The Phase~7 protocol matched
+forecast identifiers, selected variants exclusively from chronological pre-2026
+validation, and then applied the frozen settings to the previously examined 2026
+period. The matched panel comprises 32,748 of the original 34,264 forecasts with
+an auction price available at issuance. We reserve 2027 for independent
+confirmation. All updates that use ID-AEP residuals observe the modeled D+2
+publication boundary.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected exploratory forecasts on the matched 2026 panel. Errors and
+signed forecast-minus-actual bias are in EUR/MWh.}
+\label{tab:phase7}
+\begin{tabular}{lrrr}
+\toprule
+Forecast & MAE & RMSE & Bias \\
+\midrule
+Phase 6 soft adaptive mixture & 46.68 & 160.76 & $-30.39$ \\
+Phase 7 direct-price pooled tree & 49.29 & 162.89 & $-33.41$ \\
+Phase 7 pooled spread tree & 42.12 & 151.97 & $-23.47$ \\
+Static five-spread mixture & 41.63 & 152.35 & $-22.98$ \\
+Adaptive five-spread mixture (validation choice) & 41.68 & 152.83 & $-23.01$ \\
+Monthly expanding retraining & 38.16 & 151.04 & $-17.45$ \\
+Seven-expert mixture with day-ahead and Ridge & 37.36 & 150.15 & $-13.98$ \\
+Available day-ahead price & 36.83 & 149.36 & $-6.36$ \\
+Causally shrunk spread & 36.74 & 149.68 & $-9.90$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From January--July to August--December, mean actual ID-AEP rose from 102.32 to
+189.96 EUR/MWh. Phase~6 soft bias changed from $-12.59$ to $-58.60$ EUR/MWh
+over the same intervals. Above the development P99, mean actual ID-AEP was
+534.86 EUR/MWh and the mixture predicted 175.19 EUR/MWh on average. Day-ahead
+and delayed ID-AEP covariates shifted substantially more than several weather
+inputs. The evidence is consistent with weak tree extrapolation as prices rose.
+It does not identify a structural market cause.
+
+Learning the spread to the known auction price reduced the pooled tree's MAE by
+7.17 EUR/MWh. A 28-day rolling median correction using released residuals reduced
+direct-tree MAE to 44.25 EUR/MWh and lowered negative-price F1 from 0.632 to 0.338.
+Pre-2026 validation selected no bias correction for the spread mixture. Scheduled
+refitting improved the same five specialists' MAE by 3.44 EUR/MWh under static
+weights. Updating those weights increased MAE by 0.05 EUR/MWh with fixed experts
+and 0.07 with refits. Even the five-spread-expert hindsight bound of 38.66 EUR/MWh
+exceeded day-ahead MAE.
+
+The validation-selected five-spread mixture improved on Phase~6 soft MAE by
+5.00 EUR/MWh. Its paired three-day block-bootstrap interval was
+$[-8.04,-2.87]$ EUR/MWh and the Holm-adjusted HAC test yielded $p=0.121$.
+The causally shrunk spread improved the day-ahead point MAE by 0.095 EUR/MWh.
+Its paired interval for model minus benchmark was $[-0.373,0.168]$ EUR/MWh, adjusted
+$p=1.00$. The interval does not establish improvement over day-ahead.
+
+Daily archived IFS vintages reduced median forecast age from 43.75 to 19.75 h.
+On common dates, the daily enriched spread tree reduced MAE to 41.98 EUR/MWh
+versus 42.12 with sparse IFS and 41.77 with market-only inputs. A full
+original-vintage panel of TSO load and production forecasts was not certified.
+The forecasting exercise does not establish executable battery revenue or
+throughput.

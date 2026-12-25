@@ -1,0 +1,161 @@
+﻿strategy,model,period,n,band,forecast_mean,actual_mean
+M01,Phase 6 pooled XGBoost,Aug-Dec,1392,"(-8.487, 62.116]",20.176763,25.86357
+M01,Phase 6 pooled XGBoost,Aug-Dec,1392,"(62.116, 102.309]",88.295473,110.26515
+M01,Phase 6 pooled XGBoost,Aug-Dec,1390,"(102.309, 116.759]",110.14199,145.53639
+M01,Phase 6 pooled XGBoost,Aug-Dec,1391,"(116.759, 128.362]",122.26646,152.78231
+M01,Phase 6 pooled XGBoost,Aug-Dec,1391,"(128.362, 137.899]",133.26235,180.03205
+M01,Phase 6 pooled XGBoost,Aug-Dec,1391,"(137.899, 146.757]",141.81574,197.34394
+M01,Phase 6 pooled XGBoost,Aug-Dec,1391,"(146.757, 158.306]",152.27268,227.95033
+M01,Phase 6 pooled XGBoost,Aug-Dec,1391,"(158.306, 167.535]",162.39578,208.06884
+M01,Phase 6 pooled XGBoost,Aug-Dec,1393,"(167.535, 174.659]",171.49254,248.74651
+M01,Phase 6 pooled XGBoost,Aug-Dec,1390,"(174.659, 233.109]",189.342,403.23435
+M01,Phase 6 pooled XGBoost,Jan-Jul,2036,"(-63.217999999999996, 2.877]",-8.9092353,-15.254244
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(2.877, 63.355]",37.636177,40.47372
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(63.355, 84.715]",75.201038,77.511803
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(84.715, 93.748]",89.683934,97.06026
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(93.748, 99.3]",96.570673,105.19292
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(99.3, 104.68]",101.98185,115.48064
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(104.68, 110.772]",107.68791,125.38097
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(110.772, 117.507]",114.04784,134.28393
+M01,Phase 6 pooled XGBoost,Jan-Jul,2035,"(117.507, 130.103]",123.188,146.15761
+M01,Phase 6 pooled XGBoost,Jan-Jul,2036,"(130.103, 195.15]",143.6885,196.87243
+M02,Phase 6 combined soft,Aug-Dec,1392,"(-9.824, 58.548]",19.226452,25.692234
+M02,Phase 6 combined soft,Aug-Dec,1391,"(58.548, 97.489]",84.184803,116.64976
+M02,Phase 6 combined soft,Aug-Dec,1391,"(97.489, 119.91]",108.84405,138.01899
+M02,Phase 6 combined soft,Aug-Dec,1391,"(119.91, 132.136]",126.01613,150.90885
+M02,Phase 6 combined soft,Aug-Dec,1391,"(132.136, 143.514]",137.84899,179.63177
+M02,Phase 6 combined soft,Aug-Dec,1391,"(143.514, 151.911]",147.80558,196.08188
+M02,Phase 6 combined soft,Aug-Dec,1391,"(151.911, 161.761]",156.92281,209.38631
+M02,Phase 6 combined soft,Aug-Dec,1391,"(161.761, 170.774]",166.12612,234.68531
+M02,Phase 6 combined soft,Aug-Dec,1391,"(170.774, 180.439]",175.07391,255.39707
+M02,Phase 6 combined soft,Aug-Dec,1392,"(180.439, 231.451]",191.63511,393.13119
+M02,Phase 6 combined soft,Jan-Jul,2036,"(-78.935, 6.34]",-7.3971188,-14.334352
+M02,Phase 6 combined soft,Jan-Jul,2035,"(6.34, 59.014]",35.011989,39.791002
+M02,Phase 6 combined soft,Jan-Jul,2035,"(59.014, 83.922]",72.785294,77.86287
+M02,Phase 6 combined soft,Jan-Jul,2035,"(83.922, 94.289]",89.74972,99.956988
+M02,Phase 6 combined soft,Jan-Jul,2035,"(94.289, 100.158]",97.363573,107.93178
+M02,Phase 6 combined soft,Jan-Jul,2035,"(100.158, 106.383]",103.10232,111.15871
+M02,Phase 6 combined soft,Jan-Jul,2035,"(106.383, 114.505]",110.27442,122.22588
+M02,Phase 6 combined soft,Jan-Jul,2035,"(114.505, 121.765]",118.02664,132.60226
+M02,Phase 6 combined soft,Jan-Jul,2035,"(121.765, 133.321]",126.82007,147.68956
+M02,Phase 6 combined soft,Jan-Jul,2036,"(133.321, 235.375]",151.52011,198.27419
+M03,Phase 6 ridge,Aug-Dec,1392,"(-17.947000000000003, 66.473]",20.787487,25.823764
+M03,Phase 6 ridge,Aug-Dec,1391,"(66.473, 123.275]",100.69207,103.60859
+M03,Phase 6 ridge,Aug-Dec,1391,"(123.275, 148.908]",136.72194,142.05093
+M03,Phase 6 ridge,Aug-Dec,1391,"(148.908, 166.836]",158.37249,162.37855
+M03,Phase 6 ridge,Aug-Dec,1391,"(166.836, 183.226]",175.15258,170.45802
+M03,Phase 6 ridge,Aug-Dec,1391,"(183.226, 200.544]",191.61852,184.7966
+M03,Phase 6 ridge,Aug-Dec,1391,"(200.544, 221.263]",210.90582,204.82355
+M03,Phase 6 ridge,Aug-Dec,1391,"(221.263, 246.01]",233.21243,221.01646
+M03,Phase 6 ridge,Aug-Dec,1391,"(246.01, 291.077]",264.84154,265.84025
+M03,Phase 6 ridge,Aug-Dec,1392,"(291.077, 1050.835]",388.6496,418.7681
+M03,Phase 6 ridge,Jan-Jul,2036,"(-546.3009999999999, 8.258]",-18.598648,-14.506636
+M03,Phase 6 ridge,Jan-Jul,2035,"(8.258, 63.668]",36.075766,39.945081
+M03,Phase 6 ridge,Jan-Jul,2035,"(63.668, 84.979]",76.098955,79.923686
+M03,Phase 6 ridge,Jan-Jul,2035,"(84.979, 95.64]",90.578094,96.597248
+M03,Phase 6 ridge,Jan-Jul,2035,"(95.64, 105.633]",100.55615,103.63166
+M03,Phase 6 ridge,Jan-Jul,2035,"(105.633, 117.568]",111.47911,113.31926
+M03,Phase 6 ridge,Jan-Jul,2035,"(117.568, 129.117]",123.26531,124.41701
+M03,Phase 6 ridge,Jan-Jul,2035,"(129.117, 143.196]",135.42273,132.18509
+M03,Phase 6 ridge,Jan-Jul,2035,"(143.196, 165.614]",153.35499,150.20441
+M03,Phase 6 ridge,Jan-Jul,2036,"(165.614, 803.4]",208.22452,197.44258
+M04,Eligible day-ahead price,Aug-Dec,1326,"(-19.001, 51.45]",12.356026,24.247036
+M04,Eligible day-ahead price,Aug-Dec,1323,"(51.45, 118.282]",92.214286,94.598972
+M04,Eligible day-ahead price,Aug-Dec,1325,"(118.282, 144.76]",133.14218,132.28285
+M04,Eligible day-ahead price,Aug-Dec,1324,"(144.76, 160.736]",153.06201,158.6953
+M04,Eligible day-ahead price,Aug-Dec,1324,"(160.736, 175.435]",168.18912,178.31615
+M04,Eligible day-ahead price,Aug-Dec,1324,"(175.435, 191.998]",183.70781,192.09875
+M04,Eligible day-ahead price,Aug-Dec,1325,"(191.998, 210.991]",201.45368,202.33281
+M04,Eligible day-ahead price,Aug-Dec,1324,"(210.991, 233.292]",221.63502,228.60871
+M04,Eligible day-ahead price,Aug-Dec,1324,"(233.292, 277.73]",250.94075,267.72057
+M04,Eligible day-ahead price,Aug-Dec,1325,"(277.73, 994.19]",368.97253,426.39168
+M04,Eligible day-ahead price,Jan-Jul,1951,"(-499.991, 0.686]",-15.612932,-16.131517
+M04,Eligible day-ahead price,Jan-Jul,1950,"(0.686, 60.058]",28.206862,37.662103
+M04,Eligible day-ahead price,Jan-Jul,1952,"(60.058, 86.33]",75.510441,76.672275
+M04,Eligible day-ahead price,Jan-Jul,1949,"(86.33, 97.932]",92.55628,94.702432
+M04,Eligible day-ahead price,Jan-Jul,1950,"(97.932, 106.365]",102.0369,103.57379
+M04,Eligible day-ahead price,Jan-Jul,1951,"(106.365, 115.81]",111.06298,112.37582
+M04,Eligible day-ahead price,Jan-Jul,1951,"(115.81, 126.28]",121.09292,122.9831
+M04,Eligible day-ahead price,Jan-Jul,1951,"(126.28, 138.68]",132.18526,135.43859
+M04,Eligible day-ahead price,Jan-Jul,1949,"(138.68, 157.0]",146.9513,149.95155
+M04,Eligible day-ahead price,Jan-Jul,1950,"(157.0, 747.1]",197.90804,200.17571
+M05,Pooled spread XGBoost,Aug-Dec,1325,"(-13.526, 51.497]",13.21669,24.082272
+M05,Pooled spread XGBoost,Aug-Dec,1324,"(51.497, 109.816]",88.056367,96.922855
+M05,Pooled spread XGBoost,Aug-Dec,1324,"(109.816, 126.359]",119.64483,136.42758
+M05,Pooled spread XGBoost,Aug-Dec,1325,"(126.359, 137.922]",131.84974,158.59725
+M05,Pooled spread XGBoost,Aug-Dec,1324,"(137.922, 151.499]",144.60462,182.2741
+M05,Pooled spread XGBoost,Aug-Dec,1324,"(151.499, 163.721]",158.02507,194.16246
+M05,Pooled spread XGBoost,Aug-Dec,1325,"(163.721, 173.275]",168.41523,207.63165
+M05,Pooled spread XGBoost,Aug-Dec,1324,"(173.275, 184.058]",178.65122,231.01943
+M05,Pooled spread XGBoost,Aug-Dec,1324,"(184.058, 202.241]",191.21502,257.50529
+M05,Pooled spread XGBoost,Aug-Dec,1325,"(202.241, 952.796]",303.33893,416.60043
+M05,Pooled spread XGBoost,Jan-Jul,1951,"(-490.096, 1.445]",-15.272504,-16.428406
+M05,Pooled spread XGBoost,Jan-Jul,1950,"(1.445, 57.876]",26.716217,37.309036
+M05,Pooled spread XGBoost,Jan-Jul,1950,"(57.876, 84.438]",73.159219,76.356897
+M05,Pooled spread XGBoost,Jan-Jul,1951,"(84.438, 94.388]",89.782518,95.395679
+M05,Pooled spread XGBoost,Jan-Jul,1950,"(94.388, 101.028]",97.774658,104.26008
+M05,Pooled spread XGBoost,Jan-Jul,1950,"(101.028, 107.509]",104.04197,113.25239
+M05,Pooled spread XGBoost,Jan-Jul,1951,"(107.509, 115.344]",111.43117,123.80168
+M05,Pooled spread XGBoost,Jan-Jul,1950,"(115.344, 123.083]",118.89156,133.6278
+M05,Pooled spread XGBoost,Jan-Jul,1950,"(123.083, 134.637]",128.17114,149.0622
+M05,Pooled spread XGBoost,Jan-Jul,1951,"(134.637, 687.555]",165.80455,200.69465
+M08,Adaptive spread ensemble,Aug-Dec,1325,"(-12.92, 51.442]",13.028166,24.228725
+M08,Adaptive spread ensemble,Aug-Dec,1324,"(51.442, 109.264]",87.874904,96.447991
+M08,Adaptive spread ensemble,Aug-Dec,1324,"(109.264, 126.724]",119.5327,135.53259
+M08,Adaptive spread ensemble,Aug-Dec,1325,"(126.724, 138.457]",132.17507,158.7336
+M08,Adaptive spread ensemble,Aug-Dec,1324,"(138.457, 151.623]",144.89977,183.49835
+M08,Adaptive spread ensemble,Aug-Dec,1324,"(151.623, 163.752]",158.14786,196.58318
+M08,Adaptive spread ensemble,Aug-Dec,1325,"(163.752, 173.107]",168.42637,212.38057
+M08,Adaptive spread ensemble,Aug-Dec,1324,"(173.107, 183.431]",178.07887,222.52244
+M08,Adaptive spread ensemble,Aug-Dec,1324,"(183.431, 212.489]",194.7031,265.72301
+M08,Adaptive spread ensemble,Aug-Dec,1325,"(212.489, 887.042]",304.90148,409.57438
+M08,Adaptive spread ensemble,Jan-Jul,1951,"(-489.20799999999997, 1.49]",-15.296594,-16.426632
+M08,Adaptive spread ensemble,Jan-Jul,1950,"(1.49, 57.974]",26.954375,37.338595
+M08,Adaptive spread ensemble,Jan-Jul,1950,"(57.974, 84.202]",73.256748,76.635436
+M08,Adaptive spread ensemble,Jan-Jul,1951,"(84.202, 94.262]",89.631017,95.151302
+M08,Adaptive spread ensemble,Jan-Jul,1950,"(94.262, 100.948]",97.631909,104.21602
+M08,Adaptive spread ensemble,Jan-Jul,1950,"(100.948, 107.759]",104.23761,112.89697
+M08,Adaptive spread ensemble,Jan-Jul,1951,"(107.759, 115.937]",111.91749,123.86499
+M08,Adaptive spread ensemble,Jan-Jul,1950,"(115.937, 123.733]",119.66538,134.72864
+M08,Adaptive spread ensemble,Jan-Jul,1950,"(123.733, 135.547]",128.87529,148.80764
+M08,Adaptive spread ensemble,Jan-Jul,1951,"(135.547, 703.728]",168.17092,200.11944
+M10,Adaptive seven-expert mixture,Aug-Dec,1325,"(-14.95, 52.583]",13.216561,24.020634
+M10,Adaptive seven-expert mixture,Aug-Dec,1324,"(52.583, 114.482]",90.575538,94.555098
+M10,Adaptive seven-expert mixture,Aug-Dec,1324,"(114.482, 136.153]",127.06475,133.24022
+M10,Adaptive seven-expert mixture,Aug-Dec,1325,"(136.153, 149.431]",142.42492,159.88918
+M10,Adaptive seven-expert mixture,Aug-Dec,1324,"(149.431, 165.1]",157.16524,183.39427
+M10,Adaptive seven-expert mixture,Aug-Dec,1324,"(165.1, 180.824]",173.2761,191.15566
+M10,Adaptive seven-expert mixture,Aug-Dec,1325,"(180.824, 198.469]",189.32599,205.90795
+M10,Adaptive seven-expert mixture,Aug-Dec,1324,"(198.469, 217.461]",207.82262,233.12668
+M10,Adaptive seven-expert mixture,Aug-Dec,1324,"(217.461, 259.256]",234.10486,258.06133
+M10,Adaptive seven-expert mixture,Aug-Dec,1325,"(259.256, 1015.254]",352.82752,421.86869
+M10,Adaptive seven-expert mixture,Jan-Jul,1951,"(-501.217, 1.758]",-15.790761,-16.571861
+M10,Adaptive seven-expert mixture,Jan-Jul,1950,"(1.758, 58.666]",27.360162,37.441308
+M10,Adaptive seven-expert mixture,Jan-Jul,1950,"(58.666, 84.811]",73.930573,76.424621
+M10,Adaptive seven-expert mixture,Jan-Jul,1951,"(84.811, 95.174]",90.468937,94.567381
+M10,Adaptive seven-expert mixture,Jan-Jul,1950,"(95.174, 102.454]",98.821067,104.22239
+M10,Adaptive seven-expert mixture,Jan-Jul,1950,"(102.454, 110.192]",106.20096,111.51343
+M10,Adaptive seven-expert mixture,Jan-Jul,1951,"(110.192, 119.187]",114.79078,124.11788
+M10,Adaptive seven-expert mixture,Jan-Jul,1950,"(119.187, 128.258]",123.59389,135.504
+M10,Adaptive seven-expert mixture,Jan-Jul,1950,"(128.258, 141.346]",134.26892,149.29655
+M10,Adaptive seven-expert mixture,Jan-Jul,1951,"(141.346, 711.664]",176.52623,200.81659
+M12,Validation-selected architecture,Aug-Dec,1325,"(-12.92, 51.442]",13.028166,24.228725
+M12,Validation-selected architecture,Aug-Dec,1324,"(51.442, 109.264]",87.874904,96.447991
+M12,Validation-selected architecture,Aug-Dec,1324,"(109.264, 126.724]",119.5327,135.53259
+M12,Validation-selected architecture,Aug-Dec,1325,"(126.724, 138.457]",132.17507,158.7336
+M12,Validation-selected architecture,Aug-Dec,1324,"(138.457, 151.623]",144.89977,183.49835
+M12,Validation-selected architecture,Aug-Dec,1324,"(151.623, 163.752]",158.14786,196.58318
+M12,Validation-selected architecture,Aug-Dec,1325,"(163.752, 173.107]",168.42637,212.38057
+M12,Validation-selected architecture,Aug-Dec,1324,"(173.107, 183.431]",178.07887,222.52244
+M12,Validation-selected architecture,Aug-Dec,1324,"(183.431, 212.489]",194.7031,265.72301
+M12,Validation-selected architecture,Aug-Dec,1325,"(212.489, 887.042]",304.90148,409.57438
+M12,Validation-selected architecture,Jan-Jul,1951,"(-489.20799999999997, 1.49]",-15.296594,-16.426632
+M12,Validation-selected architecture,Jan-Jul,1950,"(1.49, 57.974]",26.954375,37.338595
+M12,Validation-selected architecture,Jan-Jul,1950,"(57.974, 84.202]",73.256748,76.635436
+M12,Validation-selected architecture,Jan-Jul,1951,"(84.202, 94.262]",89.631017,95.151302
+M12,Validation-selected architecture,Jan-Jul,1950,"(94.262, 100.948]",97.631909,104.21602
+M12,Validation-selected architecture,Jan-Jul,1950,"(100.948, 107.759]",104.23761,112.89697
+M12,Validation-selected architecture,Jan-Jul,1951,"(107.759, 115.937]",111.91749,123.86499
+M12,Validation-selected architecture,Jan-Jul,1950,"(115.937, 123.733]",119.66538,134.72864
+M12,Validation-selected architecture,Jan-Jul,1950,"(123.733, 135.547]",128.87529,148.80764
+M12,Validation-selected architecture,Jan-Jul,1951,"(135.547, 703.728]",168.17092,200.11944

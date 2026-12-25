@@ -16,6 +16,8 @@ from starlette.concurrency import run_in_threadpool
 
 from electricity_moe.terminal.demo import BATTERIES, DEMO_SEED
 from electricity_moe.terminal.demo_cache import demo_bundle
+from electricity_moe.terminal.lab import replay_overlay
+from electricity_moe.terminal.lab import router as lab_router
 from electricity_moe.terminal.replay import (
     POLICIES,
     build_timeline,
@@ -45,6 +47,7 @@ ANALYSIS = {
     "coverage": "Data quality and strategy coverage",
 }
 app = FastAPI(title="Gridpulse research terminal")
+app.include_router(lab_router)
 
 
 def _receipt(path: Path, names: tuple[str, ...]) -> dict:
@@ -179,7 +182,10 @@ def timeline(run: str, policy: str, battery: str):
                 forecast["decision_source"], filters=[("strategy_id", "==", policy)]
             ),
         }
-    return build_timeline(forecast, trading, policy, {**meta, "policy": policy, "run": run})
+    phase7 = replay_overlay() if meta.get("target_name") == "ID-AEP" else ({}, {}, None)
+    return build_timeline(
+        forecast, trading, policy, {**meta, "policy": policy, "run": run}, phase7=phase7
+    )
 
 
 @app.get("/api/runs")

@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 import * as echarts from "echarts/core";
-import { BarChart, LineChart, ScatterChart } from "echarts/charts";
-import { GridComponent, LegendComponent, TitleComponent, TooltipComponent } from "echarts/components";
+import { BarChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
+import { GridComponent, LegendComponent, TitleComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import { CanvasRenderer, SVGRenderer } from "echarts/renderers";
 import type { EChartsOption } from "echarts";
 
-echarts.use([BarChart, LineChart, ScatterChart, GridComponent, LegendComponent, TitleComponent,
-  TooltipComponent, CanvasRenderer, SVGRenderer]);
+echarts.use([BarChart, HeatmapChart, LineChart, ScatterChart, GridComponent, LegendComponent, TitleComponent,
+  TooltipComponent, VisualMapComponent, CanvasRenderer, SVGRenderer]);
 
 export function exportChart(option: EChartsOption, name: string) {
   const chart = echarts.init(null, undefined, { renderer: "svg", ssr: true, width: 900, height: 420 });

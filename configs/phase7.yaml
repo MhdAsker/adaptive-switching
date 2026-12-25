@@ -1,0 +1,16 @@
+reference_commit: 1bbfaa3
+fit_start: "2024-04-04T00:00:00Z"
+initial_cutoff: "2025-01-01T00:00:00Z"
+validation_start: "2025-07-01T00:00:00Z"
+test_start: "2026-01-01T00:00:00Z"
+observations_as_of: "2026-12-25T13:00:00Z"
+confirmation_start: "2027-01-01T00:00:00Z"
+target: idaep
+weather_delay_hours: 8
+seed: 702026
+boosting_rounds: 85
+validation_windows_days: [90, 180, 365, 730, null]
+bias_windows_days: [7, 28, 90]
+gate_windows_days: [14, 42, 90]
+spread_fractions: [0.0, 0.25, 0.5, 0.75, 1.0]
+bootstrap_draws: 500

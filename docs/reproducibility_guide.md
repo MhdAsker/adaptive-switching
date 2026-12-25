@@ -43,6 +43,30 @@ the acquired files locally to reproduce the specific reported run. Gridpulse use
 `artifacts/phase6/idaep/final` by default when it finds the finished artifact set.
 [Phase 6 data sources](REAL_DATA_ACQUISITION_REPORT.md) · [Terminal setup](../terminal/README.md)
 
+## Phase 7 exploratory study
+
+Start with the complete Phase 6 final and market-only directories, the processed
+ID-AEP snapshots, and the raw weather cache. Install the same project dependencies
+used for Phase 6. Run from the repository root.
+
+```powershell
+python scripts/phase7.py archive
+python scripts/phase7.py weather
+python scripts/phase7.py fit
+python scripts/phase7.py report
+```
+
+`archive` creates a new, checksummed snapshot and requires an unused destination.
+Skip it when reproducing from the existing reference. `weather` reuses cached IFS
+observations and acquires missing daily runs. `fit` records the development selection
+in `frozen.json` before scoring 2026. A separate Phase 7 output path can be specified
+with `--output` when repeating the run. `report` exports aggregate UTF-8 CSVs, JSON
+and SVGs into `reports/phase7`. The fitted predictions, release audit, raw data,
+provenance receipts and credentials stay outside Git.
+
+See the [study protocol and metrics](PHASE_7_EXPERIMENT_RESULTS.md) and
+[Gridpulse Research Lab](../terminal/README.md#research-lab).
+
 ## Licensed research workflow
 
 1. Obtain licensed EPEX or otherwise authorized German continuous trades or official ID1

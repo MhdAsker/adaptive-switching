@@ -216,7 +216,14 @@ function eventText(e: ReplayEvent) {
     (d.hard === false ? " · mixture lead" : "");
   if (e.kind === "regime") return regimeLabel(d.regime) + " became most relevant";
   if (e.kind === "drift") return "Forecast error drift flagged";
-  if (e.kind === "outcome") return "Target observed · " + fmt(d.price) + " EUR/MWh";
+  if (e.kind === "bias") return "Research bias correction · " + signed(d.correction_eur_mwh) + " EUR/MWh";
+  if (e.kind === "outcome") {
+    const evaluated = obj(d.phase6_hard_evaluation);
+    const context = d.price_spike ? "Price spike" : Number(d.price)<0 ? "Negative target" : "Target observed";
+    const result = evaluated.is_optimal===true ? " · hard selection tied best" :
+      (number(evaluated.missed_improvement)??0) >= 25 ? " · missed switch" : "";
+    return context + " · " + fmt(d.price) + " EUR/MWh" + result;
+  }
   if (e.kind === "order") return (Number(d.delta_mw) < 0 ? "Buy" : "Sell") + " order submitted";
   if (e.kind === "fill") {
     const delivery = typeof d.delivery_start === "string" ? Date.parse(d.delivery_start) : 0;
@@ -230,7 +237,7 @@ function eventText(e: ReplayEvent) {
 
 export function EventFeed({ state, inspect }: { state: State; inspect: (e: ReplayEvent) => void }) {
   const events = useMemo(() => state.events.filter(e =>
-    ["switch", "regime", "drift", "outcome", "order", "fill"].includes(e.kind)
+    ["switch", "regime", "drift", "bias", "outcome", "order", "fill"].includes(e.kind)
     || (e.kind === "battery" && Number(e.data.charge_mw) + Number(e.data.discharge_mw) > .0001)
     || (e.kind === "pnl" && e.data.strategy === state.meta?.active_trading && Math.abs(Number(e.data.profit)) > .01)
   ).slice(-12).reverse(), [state.events, state.meta]);

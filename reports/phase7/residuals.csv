@@ -1,0 +1,129 @@
+﻿strategy,model,band,count,share
+M01,Phase 6 pooled XGBoost,"(-inf, -400.0]",224,0.0065374737
+M01,Phase 6 pooled XGBoost,"(-400.0, -200.0]",531,0.015497315
+M01,Phase 6 pooled XGBoost,"(-200.0, -100.0]",2408,0.070277843
+M01,Phase 6 pooled XGBoost,"(-100.0, -60.0]",3567,0.10410343
+M01,Phase 6 pooled XGBoost,"(-60.0, -35.0]",4775,0.13935909
+M01,Phase 6 pooled XGBoost,"(-35.0, -20.0]",4496,0.13121644
+M01,Phase 6 pooled XGBoost,"(-20.0, -10.0]",3506,0.10232314
+M01,Phase 6 pooled XGBoost,"(-10.0, 0.0]",4459,0.13013659
+M01,Phase 6 pooled XGBoost,"(0.0, 10.0]",3662,0.10687602
+M01,Phase 6 pooled XGBoost,"(10.0, 20.0]",2202,0.064265702
+M01,Phase 6 pooled XGBoost,"(20.0, 35.0]",2032,0.059304226
+M01,Phase 6 pooled XGBoost,"(35.0, 60.0]",1579,0.046083353
+M01,Phase 6 pooled XGBoost,"(60.0, 100.0]",719,0.020984123
+M01,Phase 6 pooled XGBoost,"(100.0, 200.0]",75,0.0021888863
+M01,Phase 6 pooled XGBoost,"(200.0, 400.0]",12,0.00035022181
+M01,Phase 6 pooled XGBoost,"(400.0, inf]",17,0.00049614756
+M02,Phase 6 combined soft,"(-inf, -400.0]",232,0.0067709549
+M02,Phase 6 combined soft,"(-400.0, -200.0]",535,0.015614056
+M02,Phase 6 combined soft,"(-200.0, -100.0]",2239,0.065345552
+M02,Phase 6 combined soft,"(-100.0, -60.0]",3272,0.095493813
+M02,Phase 6 combined soft,"(-60.0, -35.0]",4553,0.13287999
+M02,Phase 6 combined soft,"(-35.0, -20.0]",4340,0.12666355
+M02,Phase 6 combined soft,"(-20.0, -10.0]",3596,0.1049498
+M02,Phase 6 combined soft,"(-10.0, 0.0]",4282,0.12497081
+M02,Phase 6 combined soft,"(0.0, 10.0]",4019,0.11729512
+M02,Phase 6 combined soft,"(10.0, 20.0]",2571,0.075035022
+M02,Phase 6 combined soft,"(20.0, 35.0]",2214,0.064615923
+M02,Phase 6 combined soft,"(35.0, 60.0]",1603,0.046783796
+M02,Phase 6 combined soft,"(60.0, 100.0]",709,0.020692272
+M02,Phase 6 combined soft,"(100.0, 200.0]",70,0.0020429605
+M02,Phase 6 combined soft,"(200.0, 400.0]",12,0.00035022181
+M02,Phase 6 combined soft,"(400.0, inf]",17,0.00049614756
+M03,Phase 6 ridge,"(-inf, -400.0]",129,0.0037648844
+M03,Phase 6 ridge,"(-400.0, -200.0]",193,0.0056327341
+M03,Phase 6 ridge,"(-200.0, -100.0]",754,0.022005604
+M03,Phase 6 ridge,"(-100.0, -60.0]",1428,0.041676395
+M03,Phase 6 ridge,"(-60.0, -35.0]",2441,0.071240953
+M03,Phase 6 ridge,"(-35.0, -20.0]",3027,0.088343451
+M03,Phase 6 ridge,"(-20.0, -10.0]",3055,0.089160635
+M03,Phase 6 ridge,"(-10.0, 0.0]",3912,0.11417231
+M03,Phase 6 ridge,"(0.0, 10.0]",4391,0.128152
+M03,Phase 6 ridge,"(10.0, 20.0]",3727,0.10877306
+M03,Phase 6 ridge,"(20.0, 35.0]",4444,0.12969881
+M03,Phase 6 ridge,"(35.0, 60.0]",3999,0.11671142
+M03,Phase 6 ridge,"(60.0, 100.0]",2048,0.059771188
+M03,Phase 6 ridge,"(100.0, 200.0]",588,0.017160869
+M03,Phase 6 ridge,"(200.0, 400.0]",101,0.0029477002
+M03,Phase 6 ridge,"(400.0, inf]",27,0.00078799907
+M04,Eligible day-ahead price,"(-inf, -400.0]",134,0.0040918529
+M04,Eligible day-ahead price,"(-400.0, -200.0]",204,0.0062293881
+M04,Eligible day-ahead price,"(-200.0, -100.0]",740,0.0225968
+M04,Eligible day-ahead price,"(-100.0, -60.0]",1410,0.043056064
+M04,Eligible day-ahead price,"(-60.0, -35.0]",2478,0.075668743
+M04,Eligible day-ahead price,"(-35.0, -20.0]",2992,0.091364358
+M04,Eligible day-ahead price,"(-20.0, -10.0]",3028,0.092463662
+M04,Eligible day-ahead price,"(-10.0, 0.0]",4540,0.13863442
+M04,Eligible day-ahead price,"(0.0, 10.0]",4995,0.1525284
+M04,Eligible day-ahead price,"(10.0, 20.0]",3778,0.11536582
+M04,Eligible day-ahead price,"(20.0, 35.0]",3759,0.11478564
+M04,Eligible day-ahead price,"(35.0, 60.0]",2900,0.088555026
+M04,Eligible day-ahead price,"(60.0, 100.0]",1362,0.041590326
+M04,Eligible day-ahead price,"(100.0, 200.0]",333,0.01016856
+M04,Eligible day-ahead price,"(200.0, 400.0]",76,0.0023207524
+M04,Eligible day-ahead price,"(400.0, inf]",19,0.0005801881
+M05,Pooled spread XGBoost,"(-inf, -400.0]",156,0.0047636497
+M05,Pooled spread XGBoost,"(-400.0, -200.0]",308,0.0094051545
+M05,Pooled spread XGBoost,"(-200.0, -100.0]",1513,0.046201295
+M05,Pooled spread XGBoost,"(-100.0, -60.0]",2838,0.086661781
+M05,Pooled spread XGBoost,"(-60.0, -35.0]",4092,0.1249542
+M05,Pooled spread XGBoost,"(-35.0, -20.0]",4232,0.12922927
+M05,Pooled spread XGBoost,"(-20.0, -10.0]",3657,0.11167094
+M05,Pooled spread XGBoost,"(-10.0, 0.0]",4238,0.12941248
+M05,Pooled spread XGBoost,"(0.0, 10.0]",4321,0.13194699
+M05,Pooled spread XGBoost,"(10.0, 20.0]",2591,0.079119336
+M05,Pooled spread XGBoost,"(20.0, 35.0]",2247,0.068614877
+M05,Pooled spread XGBoost,"(35.0, 60.0]",1511,0.046140222
+M05,Pooled spread XGBoost,"(60.0, 100.0]",785,0.02397093
+M05,Pooled spread XGBoost,"(100.0, 200.0]",188,0.0057408086
+M05,Pooled spread XGBoost,"(200.0, 400.0]",56,0.0017100281
+M05,Pooled spread XGBoost,"(400.0, inf]",15,0.00045804324
+M08,Adaptive spread ensemble,"(-inf, -400.0]",156,0.0047636497
+M08,Adaptive spread ensemble,"(-400.0, -200.0]",312,0.0095272994
+M08,Adaptive spread ensemble,"(-200.0, -100.0]",1503,0.045895933
+M08,Adaptive spread ensemble,"(-100.0, -60.0]",2718,0.082997435
+M08,Adaptive spread ensemble,"(-60.0, -35.0]",3952,0.12067913
+M08,Adaptive spread ensemble,"(-35.0, -20.0]",4227,0.12907658
+M08,Adaptive spread ensemble,"(-20.0, -10.0]",3596,0.10980823
+M08,Adaptive spread ensemble,"(-10.0, 0.0]",4340,0.13252718
+M08,Adaptive spread ensemble,"(0.0, 10.0]",4371,0.1334738
+M08,Adaptive spread ensemble,"(10.0, 20.0]",2676,0.081714914
+M08,Adaptive spread ensemble,"(20.0, 35.0]",2290,0.069927935
+M08,Adaptive spread ensemble,"(35.0, 60.0]",1601,0.048888482
+M08,Adaptive spread ensemble,"(60.0, 100.0]",766,0.023390741
+M08,Adaptive spread ensemble,"(100.0, 200.0]",172,0.0052522291
+M08,Adaptive spread ensemble,"(200.0, 400.0]",54,0.0016489557
+M08,Adaptive spread ensemble,"(400.0, inf]",14,0.00042750702
+M10,Adaptive seven-expert mixture,"(-inf, -400.0]",144,0.0043972151
+M10,Adaptive seven-expert mixture,"(-400.0, -200.0]",233,0.0071149383
+M10,Adaptive seven-expert mixture,"(-200.0, -100.0]",868,0.026505435
+M10,Adaptive seven-expert mixture,"(-100.0, -60.0]",1844,0.056308782
+M10,Adaptive seven-expert mixture,"(-60.0, -35.0]",3281,0.10018932
+M10,Adaptive seven-expert mixture,"(-35.0, -20.0]",3819,0.11661781
+M10,Adaptive seven-expert mixture,"(-20.0, -10.0]",3646,0.11133504
+M10,Adaptive seven-expert mixture,"(-10.0, 0.0]",4603,0.1405582
+M10,Adaptive seven-expert mixture,"(0.0, 10.0]",4978,0.15200928
+M10,Adaptive seven-expert mixture,"(10.0, 20.0]",3120,0.095272994
+M10,Adaptive seven-expert mixture,"(20.0, 35.0]",2821,0.086142665
+M10,Adaptive seven-expert mixture,"(35.0, 60.0]",2061,0.062935141
+M10,Adaptive seven-expert mixture,"(60.0, 100.0]",1008,0.030780506
+M10,Adaptive seven-expert mixture,"(100.0, 200.0]",235,0.0071760107
+M10,Adaptive seven-expert mixture,"(200.0, 400.0]",66,0.0020153903
+M10,Adaptive seven-expert mixture,"(400.0, inf]",21,0.00064126053
+M12,Validation-selected architecture,"(-inf, -400.0]",156,0.0047636497
+M12,Validation-selected architecture,"(-400.0, -200.0]",312,0.0095272994
+M12,Validation-selected architecture,"(-200.0, -100.0]",1503,0.045895933
+M12,Validation-selected architecture,"(-100.0, -60.0]",2718,0.082997435
+M12,Validation-selected architecture,"(-60.0, -35.0]",3952,0.12067913
+M12,Validation-selected architecture,"(-35.0, -20.0]",4227,0.12907658
+M12,Validation-selected architecture,"(-20.0, -10.0]",3596,0.10980823
+M12,Validation-selected architecture,"(-10.0, 0.0]",4340,0.13252718
+M12,Validation-selected architecture,"(0.0, 10.0]",4371,0.1334738
+M12,Validation-selected architecture,"(10.0, 20.0]",2676,0.081714914
+M12,Validation-selected architecture,"(20.0, 35.0]",2290,0.069927935
+M12,Validation-selected architecture,"(35.0, 60.0]",1601,0.048888482
+M12,Validation-selected architecture,"(60.0, 100.0]",766,0.023390741
+M12,Validation-selected architecture,"(100.0, 200.0]",172,0.0052522291
+M12,Validation-selected architecture,"(200.0, 400.0]",54,0.0016489557
+M12,Validation-selected architecture,"(400.0, inf]",14,0.00042750702

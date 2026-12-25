@@ -1,0 +1,36 @@
+{
+  "target": "German ID-AEP",
+  "test_products": 34264,
+  "first_issue": "2026-01-01T00:00:00+00:00",
+  "last_issue": "2026-12-23T21:45:00+00:00",
+  "reference": "1bbfaa3",
+  "independent_confirmation_from": "2027-01-01T00:00:00+00:00",
+  "daily_weather_runs": 1001,
+  "fitted_model_count": 338,
+  "selected": {
+    "gate": 42,
+    "bias": "none",
+    "bias_method": "median",
+    "bias_window": 28,
+    "schedule": [
+      "R_expanding",
+      "MS",
+      null
+    ],
+    "static_weights": [
+      0.451213481299841,
+      5.606168800875189e-17,
+      0.0,
+      0.0,
+      0.548786518700159
+    ],
+    "static_best": 4,
+    "validation_n": 16832,
+    "selected": "M08",
+    "winner_matched_n": 16832
+  },
+  "execution": "Unmeasured",
+  "common_products": 32748,
+  "target_spike_threshold": 316.9376999999996,
+  "limitation": "Exploratory, after inspection of the original 2026 holdout."
+}

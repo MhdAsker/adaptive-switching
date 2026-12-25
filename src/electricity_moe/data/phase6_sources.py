@@ -179,9 +179,9 @@ def idaep_availability(delivery: pd.Series) -> pd.Series:
     return (local + pd.Timedelta(days=2)).dt.tz_localize("Europe/Berlin").dt.tz_convert("UTC")
 
 
-def download_weather(root: Path, first: date, end: date, *, workers=4, missing=None):
-    """Download 00 UTC IFS runs every third day with overlapping coverage."""
-    dates = pd.date_range(first, end, freq="3D", inclusive="left", tz="UTC")
+def download_weather(root: Path, first: date, end: date, *, workers=4, missing=None, step_days=3):
+    """Download 00 UTC IFS runs on a defined calendar grid."""
+    dates = pd.date_range(first, end, freq=f"{step_days}D", inclusive="left", tz="UTC")
     latitude, longitude = zip(*LOCATIONS.values(), strict=True)
     common = {
         "latitude": ",".join(map(str, latitude)),

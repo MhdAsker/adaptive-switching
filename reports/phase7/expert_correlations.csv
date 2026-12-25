@@ -1,0 +1,51 @@
+﻿metric,expert_a,expert_b,correlation
+Forecast,wind,wind,1
+Forecast,wind,solar,0.97637428
+Forecast,wind,scarcity,0.99231624
+Forecast,wind,momentum,0.97273976
+Forecast,wind,interaction,0.97859372
+Forecast,solar,wind,0.97637428
+Forecast,solar,solar,1
+Forecast,solar,scarcity,0.98306827
+Forecast,solar,momentum,0.97356615
+Forecast,solar,interaction,0.99311069
+Forecast,scarcity,wind,0.99231624
+Forecast,scarcity,solar,0.98306827
+Forecast,scarcity,scarcity,1
+Forecast,scarcity,momentum,0.97513337
+Forecast,scarcity,interaction,0.98115259
+Forecast,momentum,wind,0.97273976
+Forecast,momentum,solar,0.97356615
+Forecast,momentum,scarcity,0.97513337
+Forecast,momentum,momentum,1
+Forecast,momentum,interaction,0.97740836
+Forecast,interaction,wind,0.97859372
+Forecast,interaction,solar,0.99311069
+Forecast,interaction,scarcity,0.98115259
+Forecast,interaction,momentum,0.97740836
+Forecast,interaction,interaction,1
+Signed residual,wind,wind,1
+Signed residual,wind,solar,0.99716808
+Signed residual,wind,scarcity,0.99911481
+Signed residual,wind,momentum,0.99691711
+Signed residual,wind,interaction,0.99749048
+Signed residual,solar,wind,0.99716808
+Signed residual,solar,solar,1
+Signed residual,solar,scarcity,0.99778937
+Signed residual,solar,momentum,0.99696017
+Signed residual,solar,interaction,0.99931962
+Signed residual,scarcity,wind,0.99911481
+Signed residual,scarcity,solar,0.99778937
+Signed residual,scarcity,scarcity,1
+Signed residual,scarcity,momentum,0.99715736
+Signed residual,scarcity,interaction,0.99769054
+Signed residual,momentum,wind,0.99691711
+Signed residual,momentum,solar,0.99696017
+Signed residual,momentum,scarcity,0.99715736
+Signed residual,momentum,momentum,1
+Signed residual,momentum,interaction,0.99743668
+Signed residual,interaction,wind,0.99749048
+Signed residual,interaction,solar,0.99931962
+Signed residual,interaction,scarcity,0.99769054
+Signed residual,interaction,momentum,0.99743668
+Signed residual,interaction,interaction,1

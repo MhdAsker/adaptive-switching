@@ -6,11 +6,11 @@ import { array, clock, expertColor, expertName, experts, fmt, number, text, trad
 import type { Data, ReplayEvent, State } from "./types";
 
 type Point = [number, number];
-const shades = { actual: "#43ddc0", adaptive: "#a99afa", day: "#748caf", static: "#dfa86b" };
+const shades = { actual: "#43ddc0", adaptive: "#a99afa", day: "#748caf", static: "#dfa86b", phase7:"#83bdff" };
 const put = (t: number, x: unknown): Point[] => number(x) === null ? [] : [[t, Number(x)]];
 
 export function marketPoints(events: ReplayEvent[], byDelivery = false) {
-  const rows = { actual: [] as Point[], adaptive: [] as Point[], day: [] as Point[], static: [] as Point[],
+  const rows = { actual: [] as Point[], adaptive: [] as Point[], day: [] as Point[], static: [] as Point[], phase7: [] as Point[],
     experts: experts.map(() => [] as Point[]), intervals: [] as [number, number, number][] };
   for (const e of events) {
     const time = byDelivery ? number(e.data.delivery) ?? e.at : e.at;
@@ -19,6 +19,7 @@ export function marketPoints(events: ReplayEvent[], byDelivery = false) {
     rows.adaptive.push(...put(time, e.data.prediction));
     rows.day.push(...put(time, e.data.day_ahead));
     rows.static.push(...put(time, e.data.static));
+    rows.phase7.push(...put(time, e.data.phase7_forecast));
     array(e.data.experts).forEach((value, i) => rows.experts[i]?.push(...put(time, value)));
     const interval = array(e.data.interval);
     if (number(interval[0]) !== null && number(interval[1]) !== null) {
@@ -55,7 +56,7 @@ const bootGrid = () => ({
 
 export function MarketChart({ state, onInspect }: { state: State; onInspect: (e: ReplayEvent) => void }) {
   const [visible, setVisible] = useState<Record<string, boolean>>({ actual: true, adaptive: true,
-    day: true, static: false });
+    day: true, static: false, phase7:true });
   const isIdaep = state.meta?.target_name === "ID-AEP";
   const [selectedHours, setHours] = useState<number | null>(null);
   const intervals = isIdaep ? [24, 48, 72, 168] : [4, 8, 24];
@@ -91,6 +92,7 @@ export function MarketChart({ state, onInspect }: { state: State; onInspect: (e:
     if (visible.day) series.push(line("Day-ahead", values.day, shades.day, 1.5, true));
     if (visible.static) series.push(line("Static XGBoost", values.static, shades.static, 1.4, true));
     if (visible.adaptive) series.push(line("Adaptive", values.adaptive, shades.adaptive, 2.05));
+    if (visible.phase7 && values.phase7.length) series.push(line("Phase 7 exploratory", values.phase7, shades.phase7, 1.8, true));
     experts.forEach((expert, i) => {
       if (visible[expert.id]) series.push(line(expert.name, values.experts[i], expert.color, selected === expert.id ? 2 : 1.2));
     });
@@ -132,6 +134,7 @@ export function MarketChart({ state, onInspect }: { state: State; onInspect: (e:
     { id: "adaptive", name: "Adaptive", color: shades.adaptive },
     { id: "day", name: "Day-ahead", color: shades.day },
     { id: "static", name: "Static", color: shades.static },
+    ...(isIdaep && values.phase7.length ? [{ id:"phase7",name:"Phase 7 exploratory",color:shades.phase7 }] : []),
     ...experts,
   ];
   return <section className={"panel market-panel " + (large ? "expanded-chart" : "")}>

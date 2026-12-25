@@ -2,22 +2,24 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity, ArrowLeft, ArrowRight, BarChart3, BatteryCharging, CalendarDays, ChevronDown, CircleDot,
-  Clock3, Database, Download, FastForward, GitBranch, Layers3, LayoutDashboard, Pause, Play,
+  Clock3, Database, Download, FastForward, FlaskConical, GitBranch, Layers3, LayoutDashboard, Pause, Play,
   Radio, RotateCcw, SkipForward, X, Zap,
 } from "lucide-react";
 import { MarketChart, RaceChart, ResearchChart } from "./charts";
 import { Arena, Audit, BatteryTwin, EventFeed, Fundamentals, Intelligence, Opportunity, RaceTable,
   regimeLabel } from "./panels";
 import { useReplay } from "./replay";
+import ResearchLab from "./lab";
 import { clock, day, expertColor, expertName, fmt, money, number, percent, text } from "./types";
 import type { Case, Data, ReplayEvent, Run, State, Table } from "./types";
 
-type View = "Command center" | "Strategy race" | "Case studies" | "Research";
+type View = "Command center" | "Strategy race" | "Case studies" | "Research" | "Research Lab";
 const navigation = [
   { name: "Command center", icon: LayoutDashboard },
   { name: "Strategy race", icon: BarChart3 },
   { name: "Case studies", icon: GitBranch },
   { name: "Research", icon: Database },
+  { name: "Research Lab", icon: FlaskConical },
 ] as const;
 const demoRun: Run = { id: "demo", mode: "DEMONSTRATION", available: true, batteries: ["1h", "2h", "4h"],
   policies: ["B12", "B13", "B14", "B15"] };
@@ -140,6 +142,13 @@ function Playback({ replay, start, end }: { replay: ReturnType<typeof useReplay>
       {["wind","solar","scarcity","momentum","interaction"].map(regime =>
         <option key={regime} value={regime}>{regimeLabel(regime)}</option>)}
     </select></label>
+    {state.meta?.target_name === "ID-AEP" && <label className="speed regime-jump">
+      <select aria-label="Jump to next market event" value="" disabled={!ready} onChange={event=>jump(event.target.value)}>
+        <option value="" disabled>Market event</option>
+        <option value="spike">Price spike</option><option value="negative">Negative price</option>
+        <option value="major_error">Major forecast error</option>
+      </select>
+    </label>}
     <label className="speed"><FastForward size={14} /><select aria-label="Playback speed" value={speed}
       onChange={e => setSpeed(Number(e.target.value))}>{speeds.map(x => <option key={x} value={x}>{x.toLocaleString("en-GB")}×</option>)}</select></label>
   </section>;
@@ -233,15 +242,16 @@ export default function App() {
     changeRange(utc, utc + 86400000);
   };
   const dateValue = state.at ? new Date(state.at).toISOString().slice(0, 10) : "";
+  const lab = view === "Research Lab";
   return <div className="app-shell">
     <header className="masthead">
       <div className="brand"><div className="brand-mark"><Zap size={21} fill="currentColor" /></div>
         <div><b>Gridpulse<span>.</span></b><small>ENERGY INTELLIGENCE</small></div></div>
       <div className="mast-divider" /><div className="market-mark"><span className="flag-de" />
         <b>{state.meta?.target_name === "ID-AEP" ? "DE" : "DE–LU"}</b><span>German intraday</span></div>
-      <div className="mast-right"><span className={"feed-status " + (replay.status === "Connected" ? "" : "waiting")}>
+      {!lab && <div className="mast-right"><span className={"feed-status " + (replay.status === "Connected" ? "" : "waiting")}>
         <i />{replay.status === "Connected" ? "Replay connected" : replay.status}</span>
-        <div className="mast-divider" /><span className={"mode-badge " + (run === "demo" ? "demo" : "history")}><CircleDot size={13} />{selectedRun.mode}</span></div>
+        <div className="mast-divider" /><span className={"mode-badge " + (run === "demo" ? "demo" : "history")}><CircleDot size={13} />{selectedRun.mode}</span></div>}
     </header>
     <aside className="rail" aria-label="Terminal navigation">
       <div>{navigation.map(({name,icon:Icon}) => <button key={name} onClick={() => setView(name)}
@@ -249,13 +259,14 @@ export default function App() {
       <div className="rail-end"><div title="Local replay engine"><Radio size={17} /></div><span>DE</span></div>
     </aside>
     <main>
-      <div className="page-heading"><div><p className="eyebrow"><span /> MARKET REPLAY / GERMANY</p>
+      <div className="page-heading"><div><p className="eyebrow"><span /> {lab ? "FORECAST RESEARCH / GERMANY" : "MARKET REPLAY / GERMANY"}</p>
         <h1>{view === "Command center" ? "Trading command center" : view}</h1>
-        <p className="subtitle">{run === "demo" ? "Illustrative market data · live calculations from the research engine" :
+        <p className="subtitle">{lab ? "Adaptive forecasting and model diagnostics" :
+          run === "demo" ? "Illustrative market data · live calculations from the research engine" :
           [state.meta?.source_name ?? "Historical research replay", state.meta?.target_name,
             state.meta?.training_end && "Fit cutoff " + state.meta.training_end.slice(0, 10) + " UTC"].filter(Boolean).join(" · ")}</p>
-      </div><div className="time-stamp"><Clock3 size={15} /><div><b>{clock(state.at)}</b><span>{day(state.at)} · Berlin</span></div></div></div>
-      <div className="control-bar" aria-label="Replay configuration">
+      </div>{!lab && <div className="time-stamp"><Clock3 size={15} /><div><b>{clock(state.at)}</b><span>{day(state.at)} · Berlin</span></div></div>}</div>
+      {!lab && <div className="control-bar" aria-label="Replay configuration">
         <label><span>DATA MODE</span><select aria-label="Data mode" value={run} onChange={e => setDataset(e.target.value)}>
           {(runs.value.runs.length > 1 ? runs.value.runs : [demoRun,
             {id:"historical",mode:"HISTORICAL REPLAY",available:false,batteries:[],policies:[]},
@@ -272,8 +283,8 @@ export default function App() {
           onChange={e => changeDate(e.target.value)} /><CalendarDays size={13} /></label>
         <ReplayRange start={start} end={end} custom={from !== null}
           onApply={changeRange} onReset={() => {setFrom(null);setTo(null);}} />
-      </div>
-      {state.meta?.target_release_rule && <div className="historical-provenance">
+      </div>}
+      {!lab && state.meta?.target_release_rule && <div className="historical-provenance">
         <span>{state.meta.target_name} release rule · {state.meta.target_release_rule}</span>
         <span>{state.meta.execution}</span>
       </div>}
@@ -294,10 +305,14 @@ export default function App() {
           replay.setPresentation(true);replay.seek(item.at - 30 * 60000, true);
         }} />}
         {view === "Research" && <Research run={run} battery={battery} />}
+        {lab && <ResearchLab openReplay={()=>{
+          setDataset("historical");
+          setView("Command center");
+        }} />}
       </motion.div></AnimatePresence>
-      <footer><span><ArrowLeft size={13} /> Rewind restores recorded state</span>
+      {!lab && <footer><span><ArrowLeft size={13} /> Rewind restores recorded state</span>
         <label><input type="checkbox" checked={replay.presentation} onChange={e => replay.setPresentation(e.target.checked)} /> Presentation mode</label>
-        <span className="push">{run === "demo" ? "Synthetic demonstration · no empirical claims" : "Historical artifact replay"}</span></footer>
+        <span className="push">{run === "demo" ? "Synthetic demonstration · no empirical claims" : "Historical artifact replay"}</span></footer>}
     </main>
     <dialog ref={modal} onClose={() => setDetail(null)} aria-label="Recorded decision detail">
       <button className="icon-btn close-dialog" aria-label="Close event details" onClick={() => setDetail(null)}><X size={18} /></button>

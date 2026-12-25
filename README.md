@@ -16,7 +16,27 @@ require licensed intraday transaction and execution evidence.
 [Methods manuscript (PDF)](output/pdf/adaptive-regime-aware-moe.pdf) ·
 [Research assessment](docs/FINAL_RESEARCH_REPORT.md)
 
-## 2026 empirical result: German ID-AEP
+## Phase 7 exploratory results
+
+The day-ahead auction price remained the strongest simple predictor of German ID-AEP.
+On 32,748 matched 2026 products, spread-target training lowered pooled tree MAE from
+**€49.29 to €42.12/MWh**. The unchanged auction price scored **€36.83/MWh**.
+The best validation-selected five-expert architecture scored **€41.68/MWh** versus
+**€46.68/MWh** for the Phase 6 adaptive mixture on the same products. Static spread
+weights reached **€41.63/MWh**, slightly ahead of updating weights at each issuance.
+
+Causal shrinkage reached **€36.74/MWh**. The paired 95% block-bootstrap interval for
+its MAE difference versus auction was **[−€0.373, +€0.168]/MWh**. The data do not establish
+an improvement over day-ahead. Phase 7 selected models using 2025 validation only. The
+already examined 2026 data remain exploratory and 2027 is reserved for confirmation.
+Real intraday battery P&L, charge/discharge usage and throughput remain unmeasured.
+
+[Phase 7 assessment](docs/PHASE_7_RESEARCH_ASSESSMENT.md) ·
+[Full experiment matrix](docs/PHASE_7_EXPERIMENT_RESULTS.md) ·
+[Gridpulse Research Lab](terminal/README.md#research-lab) ·
+[Dashboard screenshots](docs/screenshots)
+
+## Phase 6 empirical result on German ID-AEP
 
 The weather-enabled experiment scored **34,264** reserved forecasts issued from
 **1 January to 23 December 2026**, 60 minutes before delivery. Forecasts used archived
