@@ -26,6 +26,10 @@ from electricity_moe.terminal.replay import (
 ROOT = Path(__file__).resolve().parents[3]
 ANALYSIS = {
     "evaluation": "Forecast accuracy",
+    "monthly": "Monthly forecast results and rank metrics",
+    "matched_auction": "Matched day-ahead forecast comparison",
+    "matched_auction_tests": "Exploratory paired day-ahead tests",
+    "model_selection": "Development model selection",
     "shap_summary": "Expert specialization and SHAP",
     "behavior": "Regimes and expert behavior",
     "statistical_tests": "Statistical significance",
@@ -52,10 +56,10 @@ def _receipt(path: Path, names: tuple[str, ...]) -> dict:
 
 @lru_cache(maxsize=1)
 def historical():
-    raw = os.getenv("MOE_TERMINAL_PHASE3")
-    if not raw:
+    configured = os.getenv("MOE_TERMINAL_PHASE3")
+    phase3 = Path(configured) if configured else ROOT / "artifacts" / "phase6" / "idaep" / "final"
+    if not phase3.is_dir():
         return None
-    phase3 = Path(raw)
     forecast = parquet_folder(phase3, ("forecasts", "decisions", "outcomes", "inputs", *ANALYSIS))
     receipt = _receipt(phase3, ("final_run.json", "frozen.json"))
     if not receipt or not {"forecasts", "decisions", "outcomes"} <= set(forecast):
@@ -124,6 +128,8 @@ def _bundle(run: str, battery: str):
         if entry:
             forecast, trading, research, receipts = entry
             info = receipts["economic"]
+            holdout = receipts["forecast"].get("holdout", {})
+            idaep = holdout.get("target") == "idaep"
             config = info.get("configuration", {})
             return (
                 forecast,
@@ -131,17 +137,26 @@ def _bundle(run: str, battery: str):
                 research,
                 {
                     "mode": "HISTORICAL REPLAY",
-                    "title": "Registered DE-LU experiment",
+                    "title": "German ID-AEP holdout" if idaep else "Registered DE-LU experiment",
+                    "target_name": "ID-AEP" if idaep else "ID1",
+                    "source_name": holdout.get("provider", "Registered archive"),
+                    "training_end": holdout.get("train_end"),
+                    "target_release_rule": holdout.get("target_release_rule"),
                     "battery": battery,
                     "capacity": config.get("battery", {}).get("capacity_mwh"),
-                    "execution": config.get("execution", {}).get("mode", "No registered execution"),
+                    "execution": holdout.get("execution")
+                    or config.get("execution", {}).get("mode", "No registered execution"),
                     "drift_stream": info.get("drift_stream"),
                     "config": config,
                     "proxy_maturity_verified": info.get("market", {}).get(
                         "settlement_uses_forecast_target"
                     )
                     is True,
-                    "provenance": "Registered Phase 3 and matching Phase 4 artifacts.",
+                    "provenance": (
+                        "Netztransparenz ID-AEP, 2026 holdout with conservative delayed release."
+                        if idaep
+                        else "Registered Phase 3 with matching Phase 4 artifacts when available."
+                    ),
                     "receipts": receipts,
                 },
             )
@@ -180,7 +195,13 @@ def runs():
         },
         {"id": "live", "mode": "LIVE DATA", "available": False, "batteries": [], "policies": []},
     ]
-    return {"runs": options, "policies": {k: v[0] for k, v in POLICIES.items()}}
+    return {
+        "runs": options,
+        "policies": {k: v[0] for k, v in POLICIES.items()},
+        "default_run": "historical"
+        if options[1]["available"] and options[1]["policies"]
+        else "demo",
+    }
 
 
 def _guard(func, *args):
@@ -271,7 +292,8 @@ async def replay(socket: WebSocket):
                         message["battery"],
                     )
                     start, end = active.times[0], active.times[-1]
-                    initial = start + min(7 * 3600000, (end - start) // 3)
+                    offset_hours = 72 if active.metadata.get("target_name") == "ID-AEP" else 7
+                    initial = start + min(offset_hours * 3600000, (end - start) // 3)
                     reply = {**active.seek(message.get("at", initial)), "meta": active.describe()}
                 elif active is None:
                     raise ValueError("Load a replay before sending controls")

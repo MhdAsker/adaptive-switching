@@ -20,6 +20,29 @@ python -m ruff check .
 Python 3.11 or later is supported. The software verification environment used Python 3.12.
 No exchange credentials are required for tests, methodological figures or the empty dashboard.
 
+## Phase 6 ID-AEP reproduction
+
+Set `ENTSOE_API_KEY` in the process environment or in the ignored local `.env`.
+The runner also accepts `ENTSOE_API_TOKEN`. Use the public UTC export for ID-AEP
+and explicit archived IFS runs for weather. From the repository root:
+
+```powershell
+python scripts/phase6.py acquire idaep 2023-01-01 2026-12-25
+python scripts/phase6.py acquire auction 2022-12-29T00:00Z 2026-12-26T00:00Z
+python scripts/phase6.py acquire weather 2024-03-07 2026-12-25
+python scripts/phase6.py prepare data/processed/phase6-idaep
+python scripts/phase6.py run data/processed/phase6-idaep artifacts/phase6/idaep/final --mode weather
+python scripts/phase6.py run data/processed/phase6-idaep artifacts/phase6/idaep/market-only --mode market
+```
+
+Use fresh run output directories for new evaluations. Acquisition resumes from cached
+raw request receipts. The declared 2026 analysis cutoff and target are in
+[`configs/intraday_idaep.yaml`](../configs/intraday_idaep.yaml). Archive payloads may change
+after retrieval; compare the source and snapshot hashes in `dataset.json` and preserve
+the acquired files locally to reproduce the specific reported run. Gridpulse uses
+`artifacts/phase6/idaep/final` by default when it finds the finished artifact set.
+[Phase 6 data sources](REAL_DATA_ACQUISITION_REPORT.md) · [Terminal setup](../terminal/README.md)
+
 ## Licensed research workflow
 
 1. Obtain licensed EPEX or otherwise authorized German continuous trades or official ID1

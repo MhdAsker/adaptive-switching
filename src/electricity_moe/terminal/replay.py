@@ -49,6 +49,11 @@ MARKET_FIELDS = (
     "day_ahead_prediction",
     "persistence_prediction",
     "full_xgboost_prediction",
+    "wind_speed_ms",
+    "temperature_c",
+    "shortwave_radiation_wm2",
+    "cloud_cover_pct",
+    "auction_price_change_60m",
 )
 
 
@@ -312,10 +317,10 @@ def _event(value, priority, kind, data):
 def build_timeline(forecasts, trading, policy, metadata):
     events: list[Event] = []
     inputs = {row["forecast_id"]: row for row in records(forecasts.get("inputs"))}
+    forecast_rows = forecasts["forecasts"]
     issued = {
         row["forecast_id"]: row
-        for row in records(forecasts.get("forecasts"))
-        if row.get("strategy_id") == policy
+        for row in records(forecast_rows.loc[forecast_rows["strategy_id"].eq(policy)])
     }
     release = {}
     maturity = {}
@@ -339,6 +344,7 @@ def build_timeline(forecasts, trading, policy, metadata):
                     "forecast_id": row["forecast_id"],
                     "delivery": timestamp(match["delivery_start"]),
                     "price": row["actual_price"],
+                    "availability_delay_minutes": (at - timestamp(match["delivery_start"])) / 60000,
                     "expert_errors": decoded(row.get("expert_errors")),
                 },
             )
@@ -346,7 +352,8 @@ def build_timeline(forecasts, trading, policy, metadata):
     prev_regime = None
     prev_driver = None
     was_drift = False
-    matching = [r for r in records(forecasts.get("decisions")) if r.get("strategy_id") == policy]
+    audit = forecasts["decisions"]
+    matching = list(records(audit.loc[audit["strategy_id"].eq(policy)]))
     matching.sort(key=lambda r: timestamp(r["forecast_issued_at"]))
     for row in matching:
         key = row["forecast_id"]
@@ -410,6 +417,17 @@ def build_timeline(forecasts, trading, policy, metadata):
             "drift": drift,
             "model_version": row.get("model_version"),
             "audit": metrics,
+            "availability": {
+                name: source.get(name)
+                for name in (
+                    "weather_initialized_at",
+                    "weather_available_at",
+                    "model_fitted_at",
+                    "day_ahead_price_eur_mwh_available_at",
+                    "observable_price_eur_mwh_available_at",
+                )
+                if name in source
+            },
             "disagreement": float(np.std(valid)) if len(valid) > 1 else None,
             "interval": [
                 prediction.get("prediction_lower_eur_mwh"),

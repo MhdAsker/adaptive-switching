@@ -1,10 +1,20 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function openDemo(page: Page) {
+  const registration = await (await page.request.get("/api/runs")).json();
+  await page.goto("/");
+  const selector = page.getByRole("combobox", { name: "Data mode" });
+  if (registration.default_run === "historical") {
+    await expect(selector).toHaveValue("historical");
+    await selector.selectOption("demo");
+  }
+  await expect(page.getByText("Replay connected")).toBeVisible({ timeout: 30_000 });
+}
 
 test("plays, seeks, switches policy, and audits actual replay packets", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("/");
-  await expect(page.getByText("Replay connected")).toBeVisible({ timeout: 30_000 });
+  await openDemo(page);
   await expect(page.getByRole("button", { name: /expert decision inputs/ })).toHaveCount(5);
   await expect(page.getByTestId("market-chart").locator("canvas")).toBeVisible();
   const timeline = page.getByRole("slider", {name: "Replay timeline"});
@@ -37,8 +47,7 @@ test("plays, seeks, switches policy, and audits actual replay packets", async ({
 test("supports a bounded replay, retrospective cases and research exports on tablet", async ({ page }) => {
   await page.setViewportSize({width: 860, height: 900});
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.getByText("Replay connected")).toBeVisible({ timeout: 30_000 });
+  await openDemo(page);
   await page.getByRole("button", { name:"Set range" }).click();
   await page.getByLabel("Range start UTC").fill("2025-11-19T06:00");
   await page.getByLabel("Range end UTC").fill("2025-11-19T06:01");
@@ -62,4 +71,18 @@ test("supports a bounded replay, retrospective cases and research exports on tab
   await page.getByRole("button", {name:"Export SVG"}).click();
   expect((await download).suggestedFilename()).toBe("gridpulse-demonstration-evaluation.svg");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(860);
+});
+
+test("registered historical run exposes delayed ID-AEP in Gridpulse", async ({ page }) => {
+  const registration = await (await page.request.get("/api/runs")).json();
+  test.skip(registration.default_run !== "historical", "Requires local empirical artifacts");
+  await page.goto("/");
+  await expect(page.getByRole("combobox", { name: "Data mode" })).toHaveValue("historical");
+  await expect(page.getByText("Replay connected")).toBeVisible({ timeout: 35_000 });
+  await expect(page.getByText("Observed ID-AEP").first()).toBeVisible();
+  await expect(page.getByText("ID-AEP release rule", { exact: false })).toBeVisible();
+  await expect(page.getByText(/no timestamped bids/).first()).toBeVisible();
+  await expect(page.getByTestId("market-chart").locator("canvas")).toBeVisible();
+  await page.getByRole("button", { name:"Wind expert decision inputs" }).click();
+  await expect(page.getByRole("dialog").getByText("Recent MAE")).toBeVisible();
 });

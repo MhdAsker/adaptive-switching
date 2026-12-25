@@ -1,0 +1,22 @@
+target: idaep
+timezone: Europe/Berlin
+history_start: "2023-01-01T00:00:00Z"
+weather_history_start: "2024-04-04T00:00:00Z"
+hyperparameter_fit_cutoff: "2025-01-01T00:00:00Z"
+recipe_cutoff: "2025-10-01T00:00:00Z"
+gate_validation_start: "2025-12-01T00:00:00Z"
+test_start: "2026-01-01T00:00:00Z"
+observations_as_of: "2026-12-25T13:00:00Z"
+forecast_horizon_minutes: 60
+weather_dissemination_hours: 8
+target_release_assumption: "Start of Berlin D+2 after the entire documented D+1 release day"
+auction_availability_assumption: "Start of the Berlin delivery day, after the previous-day auction"
+seed: 20261225
+bootstrap_draws: 200
+primary_comparisons:
+  - [B12, B04]
+  - [B13, B04]
+  - [B12, B05]
+  - [B13, B05]
+  - [B12, B07]
+  - [B13, B07]

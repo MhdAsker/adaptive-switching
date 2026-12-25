@@ -9,19 +9,20 @@ type Point = [number, number];
 const shades = { actual: "#43ddc0", adaptive: "#a99afa", day: "#748caf", static: "#dfa86b" };
 const put = (t: number, x: unknown): Point[] => number(x) === null ? [] : [[t, Number(x)]];
 
-export function marketPoints(events: ReplayEvent[]) {
+export function marketPoints(events: ReplayEvent[], byDelivery = false) {
   const rows = { actual: [] as Point[], adaptive: [] as Point[], day: [] as Point[], static: [] as Point[],
     experts: experts.map(() => [] as Point[]), intervals: [] as [number, number, number][] };
   for (const e of events) {
-    if (e.kind === "outcome") rows.actual.push(...put(e.at, e.data.price));
+    const time = byDelivery ? number(e.data.delivery) ?? e.at : e.at;
+    if (e.kind === "outcome") rows.actual.push(...put(time, e.data.price));
     if (e.kind !== "decision") continue;
-    rows.adaptive.push(...put(e.at, e.data.prediction));
-    rows.day.push(...put(e.at, e.data.day_ahead));
-    rows.static.push(...put(e.at, e.data.static));
-    array(e.data.experts).forEach((value, i) => rows.experts[i]?.push(...put(e.at, value)));
+    rows.adaptive.push(...put(time, e.data.prediction));
+    rows.day.push(...put(time, e.data.day_ahead));
+    rows.static.push(...put(time, e.data.static));
+    array(e.data.experts).forEach((value, i) => rows.experts[i]?.push(...put(time, value)));
     const interval = array(e.data.interval);
     if (number(interval[0]) !== null && number(interval[1]) !== null) {
-      rows.intervals.push([e.at, Number(interval[0]), Number(interval[1])]);
+      rows.intervals.push([time, Number(interval[0]), Number(interval[1])]);
     }
   }
   return rows;
@@ -55,19 +56,25 @@ const bootGrid = () => ({
 export function MarketChart({ state, onInspect }: { state: State; onInspect: (e: ReplayEvent) => void }) {
   const [visible, setVisible] = useState<Record<string, boolean>>({ actual: true, adaptive: true,
     day: true, static: false });
-  const [hours, setHours] = useState(8);
+  const isIdaep = state.meta?.target_name === "ID-AEP";
+  const [selectedHours, setHours] = useState<number | null>(null);
+  const intervals = isIdaep ? [24, 48, 72, 168] : [4, 8, 24];
+  const hours = selectedHours !== null && intervals.includes(selectedHours) ? selectedHours : isIdaep ? 72 : 8;
   const [large, setLarge] = useState(false);
   const start = Math.max(state.meta?.start ?? 0, state.at - hours * 3600000);
   const events = useMemo(() => state.events.filter(e => e.at >= start && e.at <= state.at), [state.events, start, state.at]);
-  const values = useMemo(() => marketPoints(events), [events]);
+  const values = useMemo(() => marketPoints(events, isIdaep), [events, isIdaep]);
   const open = events.some(e => e.kind === "outcome" || e.kind === "decision");
   const selected = text(state.last.decision?.data.driver);
+  const observedLabel = "Observed " + (state.meta?.target_name ?? "ID1");
   const option = useMemo<EChartsOption>(() => {
     const markers = events.filter(e => e.kind === "switch" || e.kind === "drift");
     const lookup = new Map<number, number>(values.adaptive);
+    const deliveryByIssue = new Map(events.filter(e => e.kind === "decision").map(e => [e.at, number(e.data.delivery)]));
     const plus = markers.flatMap(e => {
-      const value = lookup.get(e.at);
-      return value === undefined ? [] : [{ value: [e.at, value],
+      const time = isIdaep ? deliveryByIssue.get(e.at) ?? e.at : e.at;
+      const value = lookup.get(time);
+      return value === undefined ? [] : [{ value: [time, value],
         itemStyle: { color: e.kind === "drift" ? "#ffae6c" : expertColor(e.data.to) },
         name: e.kind === "drift" ? "Drift alert" : "Switch · " + expertName(e.data.to) }];
     });
@@ -80,7 +87,7 @@ export function MarketChart({ state, onInspect }: { state: State; onInspect: (e:
       }];
     });
     const series: SeriesOption[] = [];
-    if (visible.actual) series.push(line("Observed ID1", values.actual, shades.actual, 2.4, false, true));
+    if (visible.actual) series.push(line(observedLabel, values.actual, shades.actual, 2.4, false, true));
     if (visible.day) series.push(line("Day-ahead", values.day, shades.day, 1.5, true));
     if (visible.static) series.push(line("Static XGBoost", values.static, shades.static, 1.4, true));
     if (visible.adaptive) series.push(line("Adaptive", values.adaptive, shades.adaptive, 2.05));
@@ -108,18 +115,20 @@ export function MarketChart({ state, onInspect }: { state: State; onInspect: (e:
     return {
       animation: !reduced(), animationDuration: 240, animationDurationUpdate: 150,
       grid: { top: 13, left: 47, right: 20, bottom: 31 },
-      ...axes, xAxis: { ...axes.xAxis, min: start || undefined, max: state.at || undefined },
+      ...axes, xAxis: { ...axes.xAxis, min: start || undefined,
+        max: state.at ? state.at + (isIdaep ? 3600000 : 0) : undefined },
       tooltip: { ...tooltip, valueFormatter: v => fmt(v, 2) + " EUR/MWh" },
       series,
     };
-  }, [events, values, start, state.at, selected, visible]);
+  }, [events, values, start, state.at, selected, visible, observedLabel, isIdaep]);
   const toggle = (id: string) => setVisible(x => ({ ...x, [id]: !x[id] }));
   const onClick = (timestamp: number) => {
-    const decision = events.filter(e => e.kind === "decision" && e.at <= timestamp).at(-1);
+    const decision = events.filter(e => e.kind === "decision" &&
+      (isIdaep ? number(e.data.delivery) ?? e.at : e.at) <= timestamp).at(-1);
     if (decision) onInspect(decision);
   };
   const legend = [
-    { id: "actual", name: "Observed ID1", color: shades.actual },
+    { id: "actual", name: observedLabel, color: shades.actual },
     { id: "adaptive", name: "Adaptive", color: shades.adaptive },
     { id: "day", name: "Day-ahead", color: shades.day },
     { id: "static", name: "Static", color: shades.static },
@@ -128,9 +137,10 @@ export function MarketChart({ state, onInspect }: { state: State; onInspect: (e:
   return <section className={"panel market-panel " + (large ? "expanded-chart" : "")}>
     <div className="panel-title">
       <div className="title-icon"><Activity size={17} /></div>
-      <div><h2>Intraday price action</h2><p>DE–LU · EUR/MWh · issuance and release times</p></div>
+      <div><h2>Intraday price action</h2><p>{isIdaep ? "German ID-AEP · delivery time · targets appear at release" :
+        "DE–LU · EUR/MWh · issuance and release times"}</p></div>
       <div className="panel-tools">
-        {[4, 8, 24].map(h => <button key={h} className={h === hours ? "small active" : "small"} onClick={() => setHours(h)}>{h}h</button>)}
+        {intervals.map(h => <button key={h} className={h === hours ? "small active" : "small"} onClick={() => setHours(h)}>{h}h</button>)}
         <button className="icon-btn" aria-label={large ? "Close expanded chart" : "Expand market chart"} onClick={() => setLarge(!large)}>
           {large ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
         </button>
@@ -189,6 +199,7 @@ const researchMetrics: Record<string, [string, string, string]> = {
   evaluation: ["mae", "strategy_id", "Mean absolute error (EUR/MWh)"],
   behavior: ["mean_weight_turnover", "strategy_id", "Mean weight turnover"],
   statistical_tests: ["mae_diff", "strategy", "Paired MAE difference (EUR/MWh)"],
+  monthly: ["mae", "strategy_id", "Monthly mean absolute error (EUR/MWh)"],
   drift_event_study: ["following_mae", "strategy_id", "MAE following alert (EUR/MWh)"],
   shap_summary: ["mean_absolute_shap", "feature", "Mean absolute SHAP contribution"],
   ablations: ["mae", "strategy_id", "Ablation mean absolute error (EUR/MWh)"],

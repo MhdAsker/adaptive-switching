@@ -83,7 +83,7 @@ function StatBar({ state }: { state: State }) {
   const fit = state.last["pnl:" + state.meta?.active_trading]?.data;
   const info = [
     { name:"Adaptive forecast", value:fmt(d.prediction), unit:"EUR/MWh", icon:Activity, tone:"#b3a5ff", sub:"Issued point forecast" },
-    { name:"Observed ID1", value:fmt(state.last.outcome?.data.price), unit:"EUR/MWh", icon:Radio, tone:"#48dcca", sub:"Latest released target" },
+    { name:"Observed " + (state.meta?.target_name ?? "ID1"), value:fmt(state.last.outcome?.data.price), unit:"EUR/MWh", icon:Radio, tone:"#48dcca", sub:"Latest released target" },
     { name:"Dominant regime", value:regimeLabel(d.regime), unit:"", icon:Layers3, tone:expertColor(d.regime), sub:"Fundamental relevance" },
     { name:"Active expert", value:expertName(d.driver), unit:"", icon:GitBranch, tone:expertColor(d.driver), sub:state.meta?.policy.endsWith("3") || state.meta?.policy.endsWith("5") ? "Largest mixture weight" : "Hard selection" },
     { name:"Battery SOC", value:percent(soc), unit:"", icon:BatteryCharging, tone:"#59b9ff", sub:"Last delivered state" },
@@ -198,12 +198,13 @@ export default function App() {
   const [detail, setDetail] = useState<ReplayEvent | null>(null);
   const [from, setFrom] = useState<number | null>(null);
   const [to, setTo] = useState<number | null>(null);
-  const runs = useJson<{runs: Run[]; policies:Record<string,string>}>("/api/runs", { runs: [demoRun], policies:fallbackPolicies });
+  const runs = useJson<{runs: Run[]; policies:Record<string,string>; default_run?: string}>("/api/runs", { runs: [demoRun], policies:fallbackPolicies });
   const replay = useReplay(run, policy, battery, to);
   const { state } = replay;
   const selectedRun = runs.value.runs.find(x => x.id === run) ?? demoRun;
   const start = from ?? state.meta?.start ?? 0, end = to ?? state.meta?.end ?? 0;
   const modal = useRef<HTMLDialogElement>(null);
+  const started = useRef(false);
   useEffect(() => {
     if (detail && !modal.current?.open) modal.current?.showModal();
     if (!detail && modal.current?.open) modal.current?.close();
@@ -215,6 +216,11 @@ export default function App() {
     setPolicy(entry.policies.includes(policy) ? policy : entry.policies[0]);
     setFrom(null); setTo(null);
   };
+  useEffect(() => {
+    if (started.current || !runs.value.default_run) return;
+    started.current = true;
+    if (runs.value.default_run === "historical") setDataset("historical");
+  }, [runs.value]);
   const changeRange = (a: number, b: number) => {
     if (!Number.isFinite(a) || !Number.isFinite(b) || !state.meta) return false;
     const l = Math.max(a, state.meta.start), r = Math.min(b, state.meta.end);
@@ -231,7 +237,8 @@ export default function App() {
     <header className="masthead">
       <div className="brand"><div className="brand-mark"><Zap size={21} fill="currentColor" /></div>
         <div><b>Gridpulse<span>.</span></b><small>ENERGY INTELLIGENCE</small></div></div>
-      <div className="mast-divider" /><div className="market-mark"><span className="flag-de" /> <b>DE–LU</b><span>German intraday</span></div>
+      <div className="mast-divider" /><div className="market-mark"><span className="flag-de" />
+        <b>{state.meta?.target_name === "ID-AEP" ? "DE" : "DE–LU"}</b><span>German intraday</span></div>
       <div className="mast-right"><span className={"feed-status " + (replay.status === "Connected" ? "" : "waiting")}>
         <i />{replay.status === "Connected" ? "Replay connected" : replay.status}</span>
         <div className="mast-divider" /><span className={"mode-badge " + (run === "demo" ? "demo" : "history")}><CircleDot size={13} />{selectedRun.mode}</span></div>
@@ -244,7 +251,9 @@ export default function App() {
     <main>
       <div className="page-heading"><div><p className="eyebrow"><span /> MARKET REPLAY / GERMANY</p>
         <h1>{view === "Command center" ? "Trading command center" : view}</h1>
-        <p className="subtitle">{run === "demo" ? "Illustrative market data · live calculations from the research engine" : "Historical research replay · timestamped experiment artifacts"}</p>
+        <p className="subtitle">{run === "demo" ? "Illustrative market data · live calculations from the research engine" :
+          [state.meta?.source_name ?? "Historical research replay", state.meta?.target_name,
+            state.meta?.training_end && "Fit cutoff " + state.meta.training_end.slice(0, 10) + " UTC"].filter(Boolean).join(" · ")}</p>
       </div><div className="time-stamp"><Clock3 size={15} /><div><b>{clock(state.at)}</b><span>{day(state.at)} · Berlin</span></div></div></div>
       <div className="control-bar" aria-label="Replay configuration">
         <label><span>DATA MODE</span><select aria-label="Data mode" value={run} onChange={e => setDataset(e.target.value)}>
@@ -264,6 +273,10 @@ export default function App() {
         <ReplayRange start={start} end={end} custom={from !== null}
           onApply={changeRange} onReset={() => {setFrom(null);setTo(null);}} />
       </div>
+      {state.meta?.target_release_rule && <div className="historical-provenance">
+        <span>{state.meta.target_name} release rule · {state.meta.target_release_rule}</span>
+        <span>{state.meta.execution}</span>
+      </div>}
       <AnimatePresence mode="wait" initial={false}><motion.div key={view} initial={{opacity:0,y:5}}
         animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:.17}}>
         {view === "Command center" && <>

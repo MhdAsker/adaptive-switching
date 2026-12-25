@@ -7,15 +7,45 @@ forecast errors available after target release. A separate rolling-horizon backt
 battery strategies under common execution and physical constraints. **Gridpulse** makes the
 same models, decisions, and simulated trades inspectable in an interactive replay terminal.
 
-**Evidence status.** The forecasting, replay, and optimization pipeline is implemented and
-tested on controlled inputs. The project still requires authorized continuous intraday targets,
-archived forecast vintages, and dated execution evidence to estimate real-market forecast
-accuracy or trading performance. The figures below come from the synthetic demonstration.
+**Evidence status.** Phase 6 evaluates real German **ID-AEP** prices using a delayed
+publication model. The original ID1-style research target and executable battery P&L still
+require licensed intraday transaction and execution evidence.
 
 [Run Gridpulse](terminal/README.md) ·
 [Reproduce the experiments](docs/reproducibility_guide.md) ·
 [Methods manuscript (PDF)](output/pdf/adaptive-regime-aware-moe.pdf) ·
 [Research assessment](docs/FINAL_RESEARCH_REPORT.md)
+
+## 2026 empirical result: German ID-AEP
+
+The weather-enabled experiment scored **34,264** reserved forecasts issued from
+**1 January to 23 December 2026**, 60 minutes before delivery. Forecasts used archived
+IFS weather, eligible ENTSO-E day-ahead auction prices, and prior ID-AEP values whose
+conservative publication clocks had passed. The five experts were refit with labels
+available before 2026 and held fixed during the test.
+
+| Forecast | MAE on all 34,264 products (€/MWh) |
+|---|---:|
+| Validation-selected static expert / pooled XGBoost | 48.45 |
+| Validation-weighted fixed mixture | 48.23 |
+| Combined adaptive soft | 47.22 |
+| Equal-weight ensemble | 47.17 |
+| Best individual expert on the replay (temperature/scarcity) | 45.71 |
+| Ridge regression | 39.72 |
+
+The adaptive soft policy improved MAE by **2.10%** against the fixed weighted mixture.
+On the **32,748** products with an eligible day-ahead reference, its MAE was **46.68**,
+against **36.83** for the day-ahead reference. The empirical target is a retrospectively
+published market index. Historical execution, battery revenue and throughput remain
+unmeasured. Gridpulse loads the historical forecast and release events when the empirical
+artifacts are present.
+
+[2026 forecast results](docs/2026_FORECASTING_RESULTS.md) ·
+[Data acquisition](docs/REAL_DATA_ACQUISITION_REPORT.md) ·
+[Feature availability](docs/FEATURE_AVAILABILITY_AUDIT.md) ·
+[Empirical protocol](docs/EMPIRICAL_EXPERIMENT_PROTOCOL.md) ·
+[2026 battery evidence](docs/2026_BESS_RESULTS.md) ·
+[Phase 6 assessment](docs/EMPIRICAL_RESEARCH_ASSESSMENT.md)
 
 ## Results from the synthetic replay
 
@@ -235,10 +265,10 @@ demonstration fits the experts on deterministic synthetic inputs and caches the 
 first use. Precompute all three battery sizes with
 `python -m electricity_moe.terminal.demo_cache` when preparing a presentation.
 
-Historical replay reads saved Phase 3 artifacts and matching Phase 4 artifacts when
-registered. Research tables include provenance and support CSV export, with SVG figures for
-supported tables. Live mode is unavailable in this repository. [Terminal configuration and
-artifact registration](terminal/README.md)
+Historical replay automatically discovers a completed local Phase 6 ID-AEP run. It also
+supports manually registered Phase 3 artifacts with matching Phase 4 results when available.
+Research tables include provenance and support CSV export, with SVG figures for supported
+tables. [Terminal configuration and artifact registration](terminal/README.md)
 
 ## Reproduce and verify
 

@@ -13,3 +13,18 @@ Secondary metrics include directional accuracy, lower and upper tail errors and 
 price classification. Ablations drop economic specialization, training weights, recent
 loss, relevance, priors, drift response, selection penalties and smoothing. Coverage policy,
 sample dates and executable-price evidence are reported with each realized experiment.
+
+For the ID-AEP experiment, initial algorithm candidates are fit on data observable before
+2025. January--September 2025 selects the XGBoost recipes. Forecasts from October through
+December supply static mixture weights, delayed error priors and gate validation. The
+final regressors use data observable before 1 January 2026. They remain fixed through the
+reserved forecasts, which are issued one hour before delivery. Only the decision layer
+updates online. The weather-enabled specification starts from April 2024, while the
+market-only comparison can train from January 2023. The 2026 comparison products are
+identical across these specifications.
+
+The ID-AEP confirmatory family adds the fixed weighted ensemble as a third paired
+baseline. Separate exploratory comparisons evaluate the published day-ahead auction
+reference on matched products, an auction-relative spread model, rank agreement, and
+heat, wind, solar and auction-movement proxies. The temperature-based scarcity expert
+does not have observed residual load.

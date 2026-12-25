@@ -100,7 +100,14 @@ export function Fundamentals({ state }: { state: State }) {
   const sample = state.events.filter(e => e.kind === "decision").slice(-20);
   const d = state.last.decision?.data;
   const m = obj(d?.market);
-  const rows = [
+  const idaep = state.meta?.target_name === "ID-AEP";
+  const rows = idaep ? [
+    {label:"IFS wind forecast", key:"wind_speed_ms", color:"#3bd6f2", scale:1, unit:"m/s"},
+    {label:"IFS irradiance forecast", key:"shortwave_radiation_wm2", color:"#f5be59", scale:1, unit:"W/m²"},
+    {label:"IFS temperature forecast", key:"temperature_c", color:"#8db1ed", scale:1, unit:"°C"},
+    {label:"IFS cloud cover forecast", key:"cloud_cover_pct", color:"#ac92fa", scale:1, unit:"%"},
+    {label:"Day-ahead price change", key:"auction_price_change_60m", color:"#45dda9", scale:1, unit:"EUR/MWh"},
+  ] : [
     {label:"Wind forecast", key:"wind_forecast_mw", color:"#3bd6f2", scale:1000, unit:"GW", extra:m.wind_penetration},
     {label:"Solar forecast", key:"solar_forecast_mw", color:"#f5be59", scale:1000, unit:"GW", extra:m.solar_penetration},
     {label:"Demand forecast", key:"load_forecast_mw", color:"#8db1ed", scale:1000, unit:"GW"},
@@ -180,12 +187,13 @@ export function Opportunity({ state }: { state: State }) {
   const battery = state.meta?.config?.battery ?? {};
   const side = number(opportunity.delta_mw);
   const fees = side === null ? null : execution[side > 0 ? "sell_fee" : "buy_fee"];
+  const unavailable = state.meta?.target_name === "ID-AEP" && !state.meta?.active_trading;
   return <section className="panel opportunity"><div className="panel-title">
     <div className="title-icon"><Zap size={17} /></div>
-    <div><h2>Optimizer view</h2><p>Forecast opportunity and execution trace</p></div></div>
+    <div><h2>Optimizer view</h2><p>{unavailable ? state.meta?.execution : "Forecast opportunity and execution trace"}</p></div></div>
     <div className="op-grid">
       {[
-        ["Last revealed ID1", fmt(reference)], ["Upcoming forecast", fmt(preview)],
+        ["Last revealed " + (state.meta?.target_name ?? "ID1"), fmt(reference)], ["Upcoming forecast", fmt(preview)],
         ["Forecast − revealed", signed(preview !== null && reference !== null ? preview-reference : null)],
         ["Optimization horizon", fmt(state.meta?.config?.policy?.horizon_hours, 0) + " h"],
         ["Fee assumption", fmt(fees) + " EUR/MWh"], ["Degradation", fmt(battery.degradation_eur_mwh) + " EUR/MWh"],

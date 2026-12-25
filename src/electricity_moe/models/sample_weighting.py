@@ -43,15 +43,16 @@ def _oriented(x: pd.Series, direction: int) -> pd.Series:
 
 
 class RegimeRelevance:
-    def __init__(self, method: str = "quantile") -> None:
+    def __init__(self, method: str = "quantile", *, components=None) -> None:
         if method not in {"quantile", "rule", "ramp"}:
             raise DataContractError("regime method must be quantile, rule, or ramp")
         self.method = method
+        self.components = COMPONENTS if components is None else components
         self.bounds: dict[str, tuple[float, float]] | None = None
 
     def fit(self, X: pd.DataFrame) -> RegimeRelevance:
         self.bounds = {}
-        for group in COMPONENTS.values():
+        for group in self.components.values():
             for name, (direction, threshold, scale) in group.items():
                 values = _oriented(X[name], direction).dropna()
                 if values.empty:
@@ -68,7 +69,7 @@ class RegimeRelevance:
         if self.bounds is None:
             raise DataContractError("fit relevance on training rows first")
         scores = {}
-        for expert, components in COMPONENTS.items():
+        for expert, components in self.components.items():
             signals = {}
             for name, (direction, _, _) in components.items():
                 if name in self.bounds:

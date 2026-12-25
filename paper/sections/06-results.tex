@@ -1,6 +1,48 @@
-\section{Forecasting results}
-The verified intraday sample required to estimate forecast errors was unavailable.
-Consequently, no out-of-sample MAE, relative specialization, conditional skill, negative-price
-classification or hypothesis test is reported. The adaptive mechanisms were exercised in
-controlled software verification. Their responses under those fixtures provide no inference
-about observed German price dynamics.
+\section{2026 ID-AEP forecasting results}
+
+The reserve consists of 34,264 quarter-hour forecasts issued from 1 January 00:00
+through 23 December 21:45 UTC. All matured by the declared observation cutoff,
+25 December 2026 13:00 UTC. The weather-enabled sample had 61,048 mature development
+observations before applying per-model lookbacks.
+
+\begin{table}[htbp]\centering
+\caption{Weather-enabled ID-AEP forecast errors in EUR/MWh. The auction and spread
+models use 32,748 eligible products; other rows use all 34,264.}
+\label{tab:idaepaccuracy}
+\begin{tabular}{lrr}\toprule
+Forecast & MAE & RMSE \\\midrule
+Eligible SDAC day-ahead price & 36.83 & 149.36 \\
+Ridge regression & 39.72 & 146.50 \\
+Spread-target XGBoost, exploratory & 42.77 & 151.63 \\
+Best individual specialist ex post (scarcity proxy) & 45.71 & 156.96 \\
+Equal-weight ensemble & 47.17 & 157.98 \\
+Combined soft adaptive & 47.22 & 158.00 \\
+Combined hard adaptive & 47.32 & 158.05 \\
+Fixed weighted ensemble & 48.23 & 158.45 \\
+Pooled XGBoost and validation-selected specialist & 48.45 & 158.32 \\
+Delayed comparable-price persistence & 71.21 & 216.12 \\
+\bottomrule\end{tabular}
+\end{table}
+
+The combined soft policy improved MAE by 2.54\% versus pooled XGBoost and by
+2.10\% versus the fixed weighted mixture. Soft-minus-fixed MAE was
+$-1.014$ EUR/MWh, with a three-day block interval of $[-1.322,-0.748]$.
+All six declared paired hypotheses had Holm-adjusted HAC p-values below 0.001.
+The static multivariate expert and pooled comparator selected the same model,
+so those contrasts repeat the same evidence. The ex-post scarcity expert,
+error-only soft policy, equal weights and ridge had lower MAE than combined soft.
+
+On the 32,748 products eligible for the day-ahead reference, its MAE was 36.83,
+versus 39.49 for ridge, 42.77 for the spread model, 46.68 for adaptive soft and
+47.92 for the fixed weighted mixture. The market-only variant's combined soft
+MAE was 47.96 on the same full holdout, compared with 47.22 for the weather-enabled
+variant. Different development histories preclude attributing the difference to
+weather alone.
+
+The combined hard policy made 3,023 switches, with mean observed holding time
+155 minutes. The combined soft policy's Spearman correlation was 0.825 and
+Kendall's tau was 0.649. The pooled comparator achieved 0.832 and 0.654.
+The combined soft model's negative-price F1 was 0.589, and its extreme-price
+MAE was 107.33 EUR/MWh based on development-tail thresholds. The data support
+small improvements against specific static comparators alongside lower accuracy
+than stronger observable market and statistical baselines.

@@ -163,7 +163,9 @@ def select_validation_settings(issuance, outcomes, start, end, experiment):
     return specs[best], best, summary
 
 
-def evaluate_replay(result: dict[str, pd.DataFrame], config: ExperimentConfig):
+def evaluate_replay(
+    result: dict[str, pd.DataFrame], config: ExperimentConfig, *, comparisons=PRIMARY
+):
     data = result["inputs"].merge(result["scored_outcomes"], on="forecast_id", how="left")
     wide = result["forecasts"].pivot(
         index="forecast_id", columns="strategy_id", values="predicted_price_eur_mwh"
@@ -203,7 +205,7 @@ def evaluate_replay(result: dict[str, pd.DataFrame], config: ExperimentConfig):
                 row["false_negative_price_alerts"] / len(valid) if len(valid) else np.nan
             )
             metric_rows.append({"slice": name, "strategy_id": model, **row})
-        for a, b in PRIMARY:
+        for a, b in comparisons:
             if a not in group or b not in group:
                 continue
             daily = paired_days(group, a, b)

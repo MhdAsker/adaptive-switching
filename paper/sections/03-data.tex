@@ -14,8 +14,20 @@ recorded independently from the price index convention \citep{epexsftp}.
 Input candidates include ENTSO-E and TSO forecasts for load and renewables, archived
 operational weather runs, and timestamped market observations. Forecast vintages, publication
 lags and actual availability must be retained. UTC keys distinguish repeated autumn delivery
-slots. The reviewed legacy archive contained hourly day-ahead prices. No licensed and
-verified continuous-intraday target or execution archive was present, so historical
-research coverage, fit dates and empirical metrics remain undetermined here.
+slots. The reviewed legacy archive contained hourly day-ahead prices. A licensed ID1
+and executable market archive remains unavailable for the original design.
 
-\schematic{forecast_timeline}{Timing of issuance, target formation, outcome release and delivery. Release can occur after delivery if dissemination is sufficiently delayed.}{fig:time}
+The empirical alternative is Netztransparenz ID-AEP, a German continuous-trade-derived
+index that can incorporate the corresponding hourly product when quarter-hour volume is
+insufficient. Public exports supplied 139,584 quarter-hour products from 1 January 2023
+through 24 December 2026 in Berlin delivery time. The documented publication is D+1.
+We use the beginning of Berlin D+2 as its conservative availability without an original
+release timestamp.\footnote{\href{https://www.netztransparenz.de/Regelenergie/Ausgleichsenergiepreis/Index-Ausgleichsenergiepreis}{Netztransparenz index methodology and CSV export}.}
+SDAC sequence-1 results from ENTSO-E are admitted at the beginning of the Berlin delivery
+day. Archived ECMWF IFS initializations provide wind, irradiance, temperature and cloud
+cover for four German or North Sea locations. The design allows eight hours for
+dissemination.\footnote{\href{https://open-meteo.com/en/docs/single-runs-api}{Open-Meteo Single Runs archive}.}
+Retrospective ENTSO-E renewable and load forecasts lacked evidence of the original
+available vintages and were excluded.
+
+\schematic{forecast_timeline}{Original ID1-style design. The empirical ID-AEP alternative assigns availability at Berlin D+2.}{fig:time}

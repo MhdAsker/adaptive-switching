@@ -89,6 +89,8 @@ h1 { font-size:clamp(25px,2.4vw,36px); letter-spacing:-.98px; line-height:1.17; 
 .range-popover p { color:#f59ba7; font-size:11px; }
 .regime-jump { max-width:110px; }
 .stats-bar { display:grid; grid-template-columns: 1.1fr 1.1fr 1.13fr 1fr .9fr 1fr; gap:10px; margin-bottom:13px; }
+.historical-provenance { display:flex; flex-wrap:wrap; gap:5px 16px; color:#aabed2;
+  margin:0 0 11px; font-size:11px; }
 .stat { min-width:0; border:1px solid var(--line); border-radius:8px; background:linear-gradient(128deg,#111d30,#0d1626);
   padding:10px 12px 9px; height:86px; display:grid; align-content:space-between; }
 .stat-name { display:flex; align-items:center; gap:7px; color:#a0b2ca; font-size:11px; white-space:nowrap; }

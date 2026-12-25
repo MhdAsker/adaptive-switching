@@ -33,7 +33,11 @@ alerts, then continues.
 - **Demonstration** uses a fixed synthetic market scenario and 1, 2, or 4 MWh batteries
   rated at 1 MW. The data feeds the same XGBoost, adaptive replay, and HiGHS optimization
   code used for research. Simulated fills use an illustrative index proxy.
-- **Historical replay** reads a selected Phase 3 development or final artifact directory.
+- **Historical replay** auto-registers the completed local ID-AEP run at
+  `artifacts/phase6/idaep/final` as the default. It displays the ID-AEP index target,
+  archived IFS features and the modeled D+1 release boundary. Battery execution and
+  settlement are unavailable for this source.
+- A selected Phase 3 development or final artifact directory can override that run.
   Supply a Phase 4 output with a matching forecast digest to expose its recorded dispatch
   and strategies. A Phase 2 output can contribute its saved SHAP summary. Historical
   index-proxy P&L requires an explicit market manifest declaration
@@ -50,7 +54,8 @@ $env:MOE_TERMINAL_PHASE4 = 'C:\path\to\phase4\final'
 $env:MOE_TERMINAL_PHASE2 = 'C:\path\to\phase2'
 ```
 
-Forecast samples appear at issuance and targets at their recorded release times. Orders,
+Forecast samples appear as they are issued and targets only after their recorded or
+modeled release. The ID-AEP chart places available points on the delivery-time axis. Orders,
 fills, delivery, and settlement appear on their respective clocks. The strategy race
 includes the recorded perfect-foresight bound as a hindsight benchmark when supported.
 Uncertainty bounds appear only when the selected artifact explicitly marks them as

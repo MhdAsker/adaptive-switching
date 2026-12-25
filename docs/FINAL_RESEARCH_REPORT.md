@@ -1,5 +1,9 @@
 # Final research assessment
 
+This assessment records the original ID1 work through Phase 4. Phase 6 subsequently
+completed [a separate real-data ID-AEP experiment](2026_FORECASTING_RESULTS.md).
+The [empirical assessment](EMPIRICAL_RESEARCH_ASSESSMENT.md) explains the new evidence.
+
 The four phases provide a reproducible causal forecast and battery replay implementation.
 The original empirical hypothesis remains untested. The historical prices available in the
 legacy project were hourly day-ahead observations. The current pipeline has no verified

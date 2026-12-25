@@ -20,6 +20,7 @@ export type ReplayEvent = { seq: number; at: number; kind: EventKind; data: Data
 export type Meta = {
   start: number; end: number; mode: string; title: string; battery: string; policy: string;
   capacity: number | null; execution: string; active_trading: string | null;
+  target_name?: string; source_name?: string; training_end?: string; target_release_rule?: string;
   event_count: number; provenance: string; config: Record<string, Record<string, Scalar>>;
 };
 export type Packet = {
