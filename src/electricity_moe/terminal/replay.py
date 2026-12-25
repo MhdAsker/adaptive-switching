@@ -107,7 +107,10 @@ class Event:
     data: dict
 
     def public(self, sequence):
-        return {"seq": sequence, "at": self.at, "kind": self.kind, "data": self.data}
+        data = self.data
+        if "audit" in data:
+            data = {**data, "audit": {key: decoded(value) for key, value in data["audit"].items()}}
+        return {"seq": sequence, "at": self.at, "kind": self.kind, "data": data}
 
 
 class Timeline:
@@ -353,16 +356,15 @@ def build_timeline(forecasts, trading, policy, metadata):
     prev_driver = None
     was_drift = False
     audit = forecasts["decisions"]
-    matching = list(records(audit.loc[audit["strategy_id"].eq(policy)]))
-    matching.sort(key=lambda r: timestamp(r["forecast_issued_at"]))
-    for row in matching:
+    matching = audit.loc[audit["strategy_id"].eq(policy)].sort_values("forecast_issued_at")
+    for row in records(matching):
         key = row["forecast_id"]
         prediction = issued.get(key)
         if prediction is None:
             continue
         at = max(pd.Timestamp(prediction["available_at"]), pd.Timestamp(row["forecast_issued_at"]))
         metrics = {
-            k: decoded(row[k])
+            k: row[k]
             for k in (
                 "performance_state",
                 "rolling_expert_errors",
@@ -465,11 +467,13 @@ def build_timeline(forecasts, trading, policy, metadata):
                 )
             )
         if drift and not was_drift:
-            events.append(_event(at, 4, "drift", {"detector": metrics.get("drift_detector_state")}))
+            events.append(
+                _event(at, 4, "drift", {"detector": decoded(metrics.get("drift_detector_state"))})
+            )
         prev_regime, was_drift = regime, drift
         prev_driver = detail["driver"]
     _trading_events(events, trading, maturity, metadata)
-    if not matching:
+    if matching.empty:
         raise ValueError("policy has no decision audit")
     return Timeline(events, metadata)
 

@@ -8,6 +8,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
+import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
@@ -60,10 +61,13 @@ def historical():
     phase3 = Path(configured) if configured else ROOT / "artifacts" / "phase6" / "idaep" / "final"
     if not phase3.is_dir():
         return None
-    forecast = parquet_folder(phase3, ("forecasts", "decisions", "outcomes", "inputs", *ANALYSIS))
+    forecast = parquet_folder(phase3, ("forecasts", "outcomes", "inputs", *ANALYSIS))
+    audit_path = phase3 / "decisions.parquet"
     receipt = _receipt(phase3, ("final_run.json", "frozen.json"))
-    if not receipt or not {"forecasts", "decisions", "outcomes"} <= set(forecast):
+    if not receipt or not {"forecasts", "outcomes"} <= set(forecast) or not audit_path.is_file():
         return None
+    forecast["decisions"] = pd.read_parquet(audit_path, columns=["strategy_id"])
+    forecast["decision_source"] = audit_path
     research = {k: v for k, v in forecast.items() if k in ANALYSIS}
     phase2 = os.getenv("MOE_TERMINAL_PHASE2")
     if phase2:
@@ -168,6 +172,13 @@ def timeline(run: str, policy: str, battery: str):
     if policy not in POLICIES:
         raise ValueError("Unknown replay policy")
     forecast, trading, _, meta = _bundle(run, battery)
+    if "decision_source" in forecast:
+        forecast = {
+            **forecast,
+            "decisions": pd.read_parquet(
+                forecast["decision_source"], filters=[("strategy_id", "==", policy)]
+            ),
+        }
     return build_timeline(forecast, trading, policy, {**meta, "policy": policy, "run": run})
 
 

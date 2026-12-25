@@ -20,7 +20,7 @@ def tiny_run():
         "forecasts": pd.DataFrame(
             [{**common, "available_at": issued, "predicted_price_eur_mwh": 40}]
         ),
-        "decisions": pd.DataFrame([common]),
+        "decisions": pd.DataFrame([{**common, "rolling_expert_errors": "[2.5, 3.0]"}]),
         "outcomes": pd.DataFrame(
             [{"forecast_id": "f1", "target_observed_at": observed, "actual_price": 31}]
         ),
@@ -127,6 +127,7 @@ def test_registered_historical_replay_and_csv_evidence_tags(monkeypatch, tmp_pat
             assert frame["meta"]["mode"] == "HISTORICAL REPLAY"
             assert frame["meta"]["active_trading"] is None
             assert [e["kind"] for e in frame["events"]] == ["decision"]
+            assert frame["events"][0]["data"]["audit"]["rolling_expert_errors"] == [2.5, 3.0]
             socket.send_json({"op": "advance", "at": timestamp(observed), "cursor": 1})
             assert socket.receive_json()["events"][0]["data"]["price"] == 31
     finally:
