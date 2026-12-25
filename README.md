@@ -9,13 +9,121 @@ same models, decisions, and simulated trades inspectable in an interactive repla
 
 **Evidence status.** The forecasting, replay, and optimization pipeline is implemented and
 tested on controlled inputs. The project still requires authorized continuous intraday targets,
-archived forecast vintages, and dated execution evidence to estimate out-of-sample forecast or
-trading performance. The terminal includes a prominently labeled synthetic demonstration.
+archived forecast vintages, and dated execution evidence to estimate real-market forecast
+accuracy or trading performance. The figures below come from the synthetic demonstration.
 
 [Run Gridpulse](terminal/README.md) ·
 [Reproduce the experiments](docs/reproducibility_guide.md) ·
 [Methods manuscript (PDF)](output/pdf/adaptive-regime-aware-moe.pdf) ·
 [Research assessment](docs/FINAL_RESEARCH_REPORT.md)
+
+## Results from the synthetic replay
+
+The replay covers 288 quarter-hour delivery products from **19 to 21 November 2025 UTC**.
+The trading policies use a common set of simulated market prices and execution assumptions.
+All euro amounts are simulated under index-proxy execution. They represent one reproducible
+scenario and exclude capital and financing costs.
+
+### Does combining experts improve the forecasts?
+
+All rows below use the same 288 observed targets. Lower error is better.
+
+| Model or policy | MAE (€/MWh) | RMSE (€/MWh) |
+|---|---:|---:|
+| Wind expert | 10.04 | 12.89 |
+| Solar expert | 13.61 | 16.50 |
+| Scarcity expert | 10.86 | 13.48 |
+| Momentum expert | 10.47 | 13.56 |
+| Multivariate expert, selected before replay as the static expert (B05) | 10.33 | 13.37 |
+| Pooled XGBoost (B04) | 10.69 | 14.17 |
+| Persistence (B01) | 17.92 | 22.75 |
+| Equal-weight ensemble (B06) | 8.83 | 11.36 |
+| Fixed weighted ensemble (B07) | 8.55 | 11.21 |
+| Combined hard selection (B12) | 10.46 | 13.38 |
+| Combined soft mixture (B13) | 8.87 | 11.15 |
+| Drift-aware soft mixture (B15) | 8.79 | 11.06 |
+
+The soft mixture reduced MAE by **11.7% versus the wind expert**, which had the lowest
+MAE among the five individual experts on this replay, and by **17.0% versus pooled XGBoost**.
+It also beat the preselected static expert by **14.1%** on MAE. The fixed weighted ensemble
+had lower MAE than either soft adaptive variant. Hard selection modestly improved on
+pooled XGBoost and trailed the preselected static expert. The replay shows a benefit from
+combining experts in this scenario, with a smaller and inconsistent benefit from updating
+the weights online.
+
+### Trading revenue, costs, and net P&L
+
+The main comparison uses a **1 MW / 2 MWh** battery, 90% round-trip efficiency, a 10–90%
+state-of-charge range, and a 50% initial state of charge. The optimizer runs every 15 minutes
+over a four-hour horizon. The index proxy includes a €2/MWh bid–ask spread, €0.50/MWh
+slippage and a €0.50/MWh fee on each side, and six seconds of order latency.
+Degradation costs €5/MWh of physical throughput.
+
+| Trading strategy | Gross sales (€) | Purchases (€) | Fees (€) | Degradation (€) | Inventory adjustment (€) | Net P&L (€) |
+|---|---:|---:|---:|---:|---:|---:|
+| Persistence (T03) | 1,892.35 | 1,134.09 | 30.83 | 86.34 | −4.42 | **636.67** |
+| Pooled XGBoost (T04) | 2,452.39 | 1,883.39 | 37.19 | 87.26 | +31.15 | **475.70** |
+| Preselected static expert (T05) | 2,461.55 | 1,880.70 | 37.07 | 78.88 | +19.29 | **484.19** |
+| Equal-weight ensemble (T06) | 1,359.53 | 905.42 | 25.24 | 66.83 | −40.00 | **322.04** |
+| Combined hard selection (T09) | 1,407.44 | 974.47 | 27.97 | 69.01 | −40.00 | **295.99** |
+| Combined soft mixture (T10) | 1,418.49 | 966.12 | 25.74 | 66.83 | −40.00 | **319.81** |
+| Drift-aware soft mixture (T13) | 1,396.57 | 941.72 | 25.98 | 69.20 | −40.00 | **319.67** |
+
+Operating P&L is sales less purchases, fees, and degradation. Net P&L additionally values
+the change in stored energy at €50/MWh. The soft mixture (T10) earned **€359.81 operating
+P&L** before the **€40.00 inventory deduction**. It finished **€164.38 below** the
+preselected static expert and **€155.89 below** pooled XGBoost. Persistence earned the
+highest net P&L among policies using information available at decision time in the 2 MWh
+demonstration despite its higher forecast MAE. The hindsight bound was **€1,143.20** under
+the index-proxy assumptions.
+
+### Battery throughput and utilization
+
+Physical throughput is grid-side charge plus discharge. Equivalent full cycles divide
+throughput by twice nameplate energy. Active intervals count delivery periods with physical
+dispatch. Multiple fills can change the position for one product before delivery, so total
+financial trading volume can exceed physical throughput.
+
+| Trading strategy | Charge (MWh) | Discharge (MWh) | Throughput (MWh) | Equivalent cycles | Active intervals |
+|---|---:|---:|---:|---:|---:|
+| Persistence | 9.04 | 8.22 | 17.27 | 4.32 | 28.5% |
+| Pooled XGBoost | 9.50 | 7.96 | 17.45 | 4.36 | 28.5% |
+| Preselected static expert | 8.50 | 7.28 | 15.78 | 3.94 | 25.0% |
+| Equal-weight ensemble | 6.64 | 6.73 | 13.37 | 3.34 | 23.6% |
+| Combined hard selection | 6.87 | 6.94 | 13.80 | 3.45 | 22.9% |
+| Combined soft mixture | 6.64 | 6.73 | 13.37 | 3.34 | 23.3% |
+| Drift-aware soft mixture | 6.89 | 6.96 | 13.84 | 3.46 | 24.3% |
+
+The soft mixture dispatched the battery in **67 of 288 intervals**. It averaged **37.4%
+state of charge**, ended at **10.0%**, and recorded **0.70 MWh** of efficiency losses. The
+simulator recorded **275 fills from 278 orders**.
+
+For example, the soft strategy filled a **0.25 MWh buy** at **09:30:06 UTC on 20 November**
+for 10:30–10:45 UTC delivery. Its eventual simulated settlement price was **−€85.46/MWh**,
+so the purchase generated a **€21.37 credit** before fees and degradation. At delivery, stored
+energy increased from **1.56 to 1.80 MWh**, after charging losses.
+
+### How the battery size changes the result
+
+All three capacities use the same scenario and a 1 MW power limit. The benchmark column
+shows the highest net P&L among persistence, pooled XGBoost, and the preselected static expert.
+
+| Battery | Soft mixture net P&L | Soft mixture throughput | Preselected static expert net P&L | Strongest benchmark net P&L |
+|---|---:|---:|---:|---|
+| 1 MWh | €249.79 | 12.47 MWh | €158.17 | €158.17 (static expert) |
+| 2 MWh | €319.81 | 13.37 MWh | €484.19 | €636.67 (persistence) |
+| 4 MWh | €1,236.19 | 29.34 MWh | €1,113.43 | €1,336.71 (persistence) |
+
+The soft mixture earned **€91.62 more** than the preselected expert at 1 MWh and
+**€122.76 more** at 4 MWh. Persistence earned more at 4 MWh. The capacity-dependent ranking
+is a reason to compare forecasting and dispatch metrics separately.
+
+To reproduce the figures, run `python -m electricity_moe.terminal.demo_cache`. In Gridpulse,
+select **Demonstration** and the relevant battery size, then open **Research → Forecast
+accuracy** or **Research → Battery economics** and export the CSV. The underlying run stores
+quarter-hour dispatch and settled fills alongside the summary. [Terminal setup](terminal/README.md)
+
+## Research workflow
 
 ![Research workflow from timestamped market and fundamental inputs through forecasting, adaptive selection, and battery evaluation](paper/figures/research_architecture.svg)
 
